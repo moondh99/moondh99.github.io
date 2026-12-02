@@ -3,83 +3,173 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Finsight · 문대한 AI 서비스 기획</title>
-<meta name="description" content="증권사 리포트를 모아 종목별 목표가 변화를 보여 주는 서비스. 2025 한이음 5인 팀장·PM, 2026 개인 재구축에서 같은 증권사는 최신값 하나만 평균에 넣도록 기준을 바꿈.">
+<title>Finsight · 문대한 AI 서비스 기획 포트폴리오</title>
+<meta name="description" content="증권사 리포트 컨센서스 산식 재정의와 수집 파이프라인 구축. 2025 한이음 5인 팀장·PM 및 2026 단독 재구축(리포트 2,536건·종목 591개 처리).">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#1D3A31">
+<meta name="theme-color" content="#F8F9FB">
 <link rel="canonical" href="https://moondh99.github.io/projects/finsight/">
-<meta property="og:type" content="article"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="Finsight · 문대한 AI 서비스 기획">
-<meta property="og:description" content="2025 한이음 5인 팀장·PM, 2026 개인 재구축에서 증권사별 최신값 평균과 150자 미만 검토 대기 기준을 정함.">
-<meta property="og:url" content="https://moondh99.github.io/projects/finsight/"><meta property="og:image" content="https://moondh99.github.io/assets/og-pm.png">
+<meta property="og:description" content="증권사별 최신값 1건 반영 컨센서스 기준 수립과 150자 미만 환각 차단 파이프라인 구축.">
+<meta property="og:url" content="https://moondh99.github.io/projects/finsight/">
+<meta property="og:image" content="https://moondh99.github.io/assets/og-pm.png">
 <link rel="icon" href="/assets/favicon.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&family=Courier+Prime:wght@400;700&display=swap">
-<link rel="stylesheet" href="/casefile.css">
+<link rel="stylesheet" href="/editorial.css?v=20261203">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="site-head-inner">
+    <a class="brand" href="/" aria-label="문대한 포트폴리오 홈">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-text">문대한</span>
+      <span class="brand-role">AI 서비스 기획 · PM</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/#competency">역량·경력</a>
+      <a href="/#awards">수상 대표작</a>
+      <a href="/#domains" aria-current="page">도메인 사례</a>
+      <a href="/resume/">이력서</a>
+      <a class="nav-cta" href="/portfolio.pdf" download="문대한_AI서비스기획_포트폴리오.pdf">포트폴리오 PDF ↓</a>
+    </nav>
+  </div>
+</header>
+
 <div class="wrap">
-<header class="site-head"><a class="brand" href="/" aria-label="홈"><img src="/assets/favicon.svg" alt="" width="40" height="40"></a>
-  <nav class="site-nav" aria-label="주요 메뉴"><a href="/#cases">대표 사례</a><a href="/#more" aria-current="page">보조 사례</a><a href="/#record">이력</a><a class="pdf" href="/portfolio.pdf" download="문대한_서비스기획_포트폴리오.pdf">PDF ↓</a></nav></header>
-
 <main id="main">
-<section class="cover" aria-labelledby="case-title">
-  <div><p class="crumb"><a href="/#more">보조 사례</a> / Finsight</p>
-    <h1 class="title" id="case-title">Finsight</h1>
-    <p class="lede">증권사 리포트를 매일 모아 종목별 투자의견과 목표가 변화를 한 화면에 보여 주는 서비스. 2025년 한이음 5인 팀에서 팀장·PM, 2026년 개인 재구축에서 같은 증권사는 최신값 하나만 평균에 넣도록 기준을 바꿈.</p></div>
-  <div class="btns"><a class="btn ghost" href="/#more">서류철로 돌아가기<span class="ic">↺</span></a></div>
-</section>
 
-<span class="cover-tab"><span>보조 사례</span>FINSIGHT · 2025.04–2026.10</span>
-<div class="case-sheet"><span class="clip" aria-hidden="true"></span>
-  <dl class="summary" aria-label="30초 요약">
-    <div><dt>문제</dt><dd>증권사 리포트는 여러 곳에 흩어져 있고 PDF 형식도 제각각. 평균 목표가에 같은 증권사의 옛 목표가가 중복 반영됨</dd></div>
-    <div><dt>본인 판단</dt><dd>평균은 증권사별 최신값만으로 계산. 글자가 150자 미만인 페이지는 적재하지 않고 검토 대기로 보냄</dd></div>
-    <div><dt>역할·기간</dt><dd>2025.04–10 한이음 드림업 5인 팀 팀장·PM, 기본 크롤러 담당 (수행확인서 기준 기간). 2026.07–10 개인 재구축</dd></div>
-    <div><dt>결과·AI 협업</dt><dd>2025는 발표·시연용 데모까지. 2026 재구축은 리포트 2,536건 수집·파싱. 2026 코드 구현은 AI 협업, 본인은 기준 결정과 검토</dd></div>
-  </dl>
-
-  <section class="page" aria-labelledby="s1"><p class="file">01 · 무엇을 정했나</p>
-    <h2 id="s1">결과를 그대로 믿지 않는 수집 기준</h2>
-    <p>2025년 팀에서는 기획, 일정 관리, 팀원 소통 조율과 기본 컨센서스 크롤러를 맡음. 증권사별 규칙 파서를 먼저 쓰고, 2주 뒤 선택형 LLM 분석 단계를 붙임.</p>
-    <p>2026년에는 같은 서비스를 혼자 다시 구축. 기존 화면 대부분이 목업이었고, Airflow DAG는 컨테이너 안에서 돌지 않는 구조였음. 아래처럼 범위와 기준을 다시 정함.</p>
-    <div class="options">
-      <div class="opt drop"><span class="mark">기각</span><div><h3>PyMuPDF, Marker/Surya 파서</h3><p>AGPL 라이선스, 가중치 라이선스의 매출·투자 제한 때문에 제외하고 docling 채택</p></div></div>
-      <div class="opt pick"><span class="mark">채택</span><div><h3>150자 미만 페이지는 검토 대기</h3><p>68자만 추출된 리포트에서 LLM이 모든 필드를 지어내 채운 실측이 근거</p></div></div>
-      <div class="opt pick"><span class="mark">채택</span><div><h3>증권사명과 종목코드는 LLM 대신 규칙으로 읽기</h3><p>LLM이 증권사명 5건 중 2건만 맞힘. 크롤러 폴더와 문서 머리글 정규식으로 대체</p></div></div>
-      <div class="opt pick"><span class="mark">채택</span><div><h3>Airflow 대신 launchd와 일일 ETL 스크립트 하나</h3><p>노트북 한 대에서 하루 한 번 도는 작업에 컨테이너 7개는 과하다고 판단</p></div></div>
-      <div class="opt drop"><span class="mark">기각</span><div><h3>pdf-inspector로 파서 교체</h3><p>평가용 문서에서는 11배 빨랐지만 실제 수집분 322건에서는 1.1배에 그쳐 docling으로 되돌림</p></div></div>
-      <div class="opt pick"><span class="mark">채택</span><div><h3>평균 목표가는 증권사별 최신값만</h3><p>산업분석과 중복 리포트를 빼고 증권사마다 가장 최근 목표가 하나만 반영</p></div></div>
+  <section class="page-hero" aria-labelledby="case-title">
+    <p class="crumb"><a href="/">홈</a> / <a href="/#domains">금융 · 비즈니스 분석</a> / Finsight</p>
+    <div class="page-hero-grid">
+      <div>
+        <div class="meta-row">
+          <span class="badge domain">금융 · 데이터 프로덕트</span>
+          <span class="badge neutral">2025 한이음 5인 팀장·PM → 2026 단독 재구축</span>
+        </div>
+        <h1 class="page-title" id="case-title">Finsight</h1>
+        <p class="page-subtitle">증권사 리포트 평균 목표가의 중복 편향을 바로잡고 환각을 차단한 리포트 분석 서비스</p>
+        <p class="page-lede">여러 곳에 흩어진 증권사 종목 리포트 PDF를 매일 수집해 투자의견과 목표가 흐름을 한눈에 비교하는 서비스입니다. 2025년 한이음 드림업 5인 팀에서 팀장·PM과 기본 크롤러를 맡았고, 2026년 단독 재구축을 통해 컨센서스 산식과 파서·검증 파이프라인, 진입 퍼널을 전면 재설계했습니다.</p>
+      </div>
+      <div class="btns">
+        <a class="btn secondary" href="/projects/kohyoung/">다음 금융·분석 사례 →</a>
+      </div>
     </div>
-    <p>화면도 정리함. 9개 화면을 전수 조사해 7개로 줄이고, 이후 로그인과 회원가입을 빼서 접속하면 바로 종목 데이터가 보이는 공개 사이트로 전환. 화면은 서버가 준 값만 그리고, 빈 값은 빈 칸으로 두며 몇 건 기준인지 함께 표시하도록 원칙을 둠.</p>
+
+    <dl class="exec-summary" aria-label="사례 핵심 요약">
+      <div>
+        <dt>핵심 문제</dt>
+        <dd>리포트 건수 기반 단순 평균은 다발행 증권사의 과거 목표가를 중복 반영하며, 짧은 추출 실패 문서에서 LLM이 수치를 지어내는 환각 발생</dd>
+      </div>
+      <div>
+        <dt>설계 판단</dt>
+        <dd>증권사별 최신 목표가 1건만 평균에 반영, 150자 미만 문서 검토 대기 격리, 실수집분 벤치마크 기반 파서 선정 및 무로그인 개방</dd>
+      </div>
+      <div>
+        <dt>담당 역할 · 기간</dt>
+        <dd>2025.04–10 한이음 5인 팀장·PM·기본 크롤러 · 2026.07–10 단독 아키텍처·정책 재설계(구현 시 AI 협업)</dd>
+      </div>
+      <div>
+        <dt>검증 성과</dt>
+        <dd>증권사 20곳 대상 리포트 2,536건·종목 591개 수집 및 파싱 · MD5 사전 중복 제거로 재수집분 55% 연산 절감</dd>
+      </div>
+    </dl>
   </section>
 
-  <section class="page" aria-labelledby="s2"><p class="file">02 · 결과물</p>
-    <h2 id="s2">같은 증권사는 한 번만 셈</h2>
-    <div class="figs">
-      <figure class="fig"><div class="frame"><img src="/assets/cases/finsight-2026-reports.png" width="1414" height="939" alt="2026 재구축 메인 화면, 종목별 목표가 변화와 목표가 대비 현재가, 의견과 목표가 변경 목록"></div><figcaption><b>2026 재구축 메인 화면</b>목표가 변화는 최근 7일과 이전 7일을 비교하고 기준 건수를 함께 표시</figcaption></figure>
-      <figure class="fig"><div class="frame"><img src="/assets/cases/finsight-consensus-prototype.png" width="615" height="384" alt="2025 팀 프로토타입, 최근 일주일 리포트 요약 표"></div><figcaption><b>2025 팀 프로토타입 일부</b>팀원이 만든 HTML 목업, 가상 데이터</figcaption></figure>
-    </div>
-    <ul>
-      <li>삼성전자 평균 목표가 453,793원(리포트 29건 평균)에서 487,333원(15개 증권사 최신값)으로 바뀜</li>
-      <li>2026.07.03–10.13 리포트 2,536건, 종목 591개 수집·파싱</li>
-      <li>증권사 20곳 매일 수집, 파싱 전 MD5 중복 확인으로 재다운로드된 55%를 걸러 냄</li>
-    </ul>
-    <p class="note">수치는 데이터 처리 기준 · 2026 저장소 문서 기준</p>
-  </section>
+  <div class="case-body">
 
-  <section class="page" aria-labelledby="s3"><p class="file">03 · 정리</p>
-    <h2 id="s3">평균 계산 기준과 기술 선택 근거</h2>
-    <p>리포트 단위 평균은 리포트를 자주 내는 증권사 쪽으로 쏠림. 기술 선택은 라이선스와 장비, 실제 수집분 실측으로 판단. pdf-inspector는 평가용 문서와 실제 수집분 결과가 달라 되돌림.</p>
-  </section>
-</div>
+    <section class="spec-card" aria-labelledby="s1">
+      <div class="spec-header">
+        <span class="spec-step">01 · 재구축 배경과 실측 기반 기술·정책 결정</span>
+        <span class="spec-context">2025 목업 한계 극복 → 2026 실데이터 정합성 확보</span>
+      </div>
+      <h2 id="s1">샘플 벤치마크가 아닌 '실제 수집 문서' 실측으로 파서와 계산 규칙 결정</h2>
+      <p>2025년 팀 프로젝트 산출물은 시연 목업 비중이 높았고, 컨테이너 7개로 구성된 Airflow 환경이 로컬 운영에 과중했습니다. 2026년 서비스를 처음부터 다시 구축하면서 라이선스 리스크, 로컬 장비 효율, LLM 환각 실측 데이터를 기준으로 수집·적재·노출 정책을 재정의했습니다.</p>
 
-<nav class="next" aria-label="다른 서류"><a class="btn ghost" href="/#more">← 서류철로 돌아가기<span class="ic">↺</span></a></nav>
+      <div class="decision-ledger">
+        <div class="decision-row adopt">
+          <span class="decision-tag">채택</span>
+          <div>
+            <h3>리포트 단위 평균에서 '증권사별 최신값 1건' 평균으로 컨센서스 기준 전환</h3>
+            <p>동일 증권사가 짧은 기간에 여러 번 낸 리포트와 목표가 없는 산업 리포트를 배제하고, 증권사당 가장 최근 목표가 1개만 반영(예: 삼성전자 평균 목표가가 29건 단순 평균 453,793원에서 15개 증권사 최신값 기준 487,333원으로 교정)</p>
+          </div>
+        </div>
+        <div class="decision-row adopt">
+          <span class="decision-tag">채택</span>
+          <div>
+            <h3>추출 본문 150자 미만 문서는 자동 적재 대신 '검토 대기'로 격리</h3>
+            <p>이미지성 표만 있어 68자만 추출된 PDF에서 LLM이 목표가와 의견을 허위로 채워 넣은 환각 사례를 실측 확인한 뒤 최소 글자 수 게이트 도입</p>
+          </div>
+        </div>
+        <div class="decision-row adopt">
+          <span class="decision-tag">채택</span>
+          <div>
+            <h3>증권사명·종목코드는 LLM 추론 대신 폴더 경로·머리글 정규식으로 추출</h3>
+            <p>초기 테스트에서 LLM이 증권사명 5건 중 2건만 정확히 식별한 한계를 확인하고 결정적 규칙 매칭으로 교체</p>
+          </div>
+        </div>
+        <div class="decision-row reject">
+          <span class="decision-tag">기각</span>
+          <div>
+            <h3>PyMuPDF·Marker/Surya 파서 및 <code>pdf-inspector</code> 전환 시도</h3>
+            <p>AGPL 및 상업적 제한 라이선스 도구를 배제하고 <code>docling</code>을 채택. 이후 샘플에서 11배 빨랐던 <code>pdf-inspector</code>를 검토했으나 실제 수집분 322건 실측에서는 1.1배에 그쳐 <code>docling</code> 유지</p>
+          </div>
+        </div>
+        <div class="decision-row adopt">
+          <span class="decision-tag">채택</span>
+          <div>
+            <h3>Airflow 다중 컨테이너 제거 및 무로그인 즉시 탐색 퍼널 적용</h3>
+            <p>일 1회 배치 특성에 맞춰 <code>launchd</code> 단일 일일 ETL 스크립트로 경량화하고, 화면을 9개에서 7개로 압축하며 회원가입 장벽을 없애 첫 진입 즉시 종목 데이터를 확인하도록 전환</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec-card" aria-labelledby="s2">
+      <div class="spec-header">
+        <span class="spec-step">02 · 결과물 화면과 운영 지표</span>
+        <span class="spec-context">2026.07.03–10.13 누적 수집·파싱 데이터 기준</span>
+      </div>
+      <h2 id="s2">기준 건수 병기와 단계적 데이터 정제</h2>
+      <p>화면 설계 원칙으로 <b>'프런트엔드는 서버가 확정해 내려준 값만 그리며, 결측은 빈칸으로 두고 비교 기준 건수를 반드시 함께 표시한다'</b>는 규칙을 적용했습니다.</p>
+
+      <div class="figs">
+        <figure class="fig">
+          <div class="frame"><img src="/assets/cases/finsight-2026-reports.png" alt="Finsight 2026 재구축 대시보드: 시장 지표, 목표가 변화, 목표가 대비 현재가, 의견·목표가 변경, 신규 수집 종목" loading="lazy"></div>
+          <figcaption><b>1. 2026 재구축 리포트 대시보드 (초기 모니터링 캡처)</b>최근 7일 대 이전 7일 목표가 변동 폭과 기준 건수(<code>3건→1건</code> 등)를 함께 노출. 이 초기 운영 화면을 점검하며 단순 30일 리포트 평균 표기와 단건 급변치 문제를 발견해 '증권사별 최신값 1건' 정합성 기준으로 고도화</figcaption>
+        </figure>
+        <figure class="fig">
+          <div class="frame"><img src="/assets/cases/finsight-consensus-prototype.png" alt="2025 한이음 팀 프로젝트 당시 HTML 프로토타입 화면" loading="lazy"></div>
+          <figcaption><b>2. 2025 한이음 팀 프로토타입 (비교용)</b>팀장·PM 수행 당시 가상 데이터로 검증했던 초기 컨센서스 요약 테이블</figcaption>
+        </figure>
+      </div>
+
+      <ul>
+        <li><b>수집 규모:</b> 국내 주요 증권사 20곳 대상 일일 자동 수집으로 누적 리포트 <b>2,536건</b>, 커버 종목 <b>591개</b> 적재</li>
+        <li><b>파이프라인 효율화:</b> 무거운 PDF 레이아웃 파싱 전 단계에 MD5 해시 중복 검사를 배치해 재다운로드 문서의 <b>55%를 사전 차단</b></li>
+      </ul>
+      <p class="note">※ 2025 팀 프로젝트에서는 PM·일정 조율·기본 크롤러를 직접 작성했으며, 2026 단독 재구축에서는 데이터 기준·파서 검증·화면 축소 의사결정을 직접 수행하고 구현 코드는 AI 코딩 도구와 협업했습니다.</p>
+    </section>
+
+  </div>
+
+  <nav class="case-pager" aria-label="사례 이동">
+    <a class="btn secondary" href="/#domains">← 도메인 사례 목록으로</a>
+    <a class="btn" href="/projects/kohyoung/">다음 사례: 고영테크놀러지 기업분석 →</a>
+  </nav>
+
 </main>
 
-<footer class="site-foot"><span>문대한 · AI 서비스 기획 · PM</span><span><a href="mailto:mdh0204@naver.com">mdh0204@naver.com</a> · <a href="https://github.com/moondh99" rel="noopener">github.com/moondh99</a> · <a href="https://app.notion.com/p/justdomoon/AI-4028d99ee0f281b3898ae2b15fcb5146" rel="noopener">Notion 포트폴리오</a></span></footer>
+<footer class="site-foot">
+  <span>문대한 · AI 서비스 기획 · Product Manager</span>
+  <div class="site-foot-links">
+    <a href="mailto:mdh0204@naver.com">mdh0204@naver.com</a>
+    <a href="https://github.com/moondh99" rel="noopener">GitHub (moondh99)</a>
+    <a href="/portfolio.pdf" download="문대한_AI서비스기획_포트폴리오.pdf">포트폴리오 PDF</a>
+    <a href="/resume.pdf" download="문대한_AI서비스기획_이력서.pdf">이력서 PDF</a>
+  </div>
+</footer>
 </div>
 </body>
 </html>

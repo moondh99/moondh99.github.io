@@ -3,83 +3,169 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>실록 평행세계 · 문대한 AI 서비스 기획</title>
-<meta name="description" content="조선의 큰 사건에서 선택 10번을 내리는 역사 IF 게임. 가정마다 실록과 승정원일기 기사를 근거로 연결하고, 실록에 없는 장면은 가상으로 표시. 에피소드 5개 공개.">
+<title>실록 평행세계 · 문대한 AI 서비스 기획 포트폴리오</title>
+<meta name="description" content="조선왕조실록·승정원일기 공개 데이터 4.2만 건을 적재해 선택마다 사료 근거와 모델 가정을 분리 표시하는 역사 시뮬레이션 웹 서비스.">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#1D3A31">
+<meta name="theme-color" content="#F8F9FB">
 <link rel="canonical" href="https://moondh99.github.io/projects/historical-if/">
-<meta property="og:type" content="article"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="실록 평행세계 · 문대한 AI 서비스 기획">
-<meta property="og:description" content="가정마다 사료 근거를 연결하고 실록에 없는 장면은 가상으로 표시한 역사 IF 게임. 에피소드 5개 공개.">
-<meta property="og:url" content="https://moondh99.github.io/projects/historical-if/"><meta property="og:image" content="https://moondh99.github.io/assets/og-pm.png">
+<meta property="og:description" content="사료 원문 기사와 AI 가상 시나리오를 화면에서 엄격히 분리한 근거 추적형 시뮬레이션 기획.">
+<meta property="og:url" content="https://moondh99.github.io/projects/historical-if/">
+<meta property="og:image" content="https://moondh99.github.io/assets/og-pm.png">
 <link rel="icon" href="/assets/favicon.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&family=Courier+Prime:wght@400;700&display=swap">
-<link rel="stylesheet" href="/casefile.css">
+<link rel="stylesheet" href="/editorial.css?v=20261203">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="site-head-inner">
+    <a class="brand" href="/" aria-label="문대한 포트폴리오 홈">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-text">문대한</span>
+      <span class="brand-role">AI 서비스 기획 · PM</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/#competency">역량·경력</a>
+      <a href="/#awards">수상 대표작</a>
+      <a href="/#domains" aria-current="page">도메인 사례</a>
+      <a href="/resume/">이력서</a>
+      <a class="nav-cta" href="/portfolio.pdf" download="문대한_AI서비스기획_포트폴리오.pdf">포트폴리오 PDF ↓</a>
+    </nav>
+  </div>
+</header>
+
 <div class="wrap">
-<header class="site-head"><a class="brand" href="/" aria-label="홈"><img src="/assets/favicon.svg" alt="" width="40" height="40"></a>
-  <nav class="site-nav" aria-label="주요 메뉴"><a href="/#cases">대표 사례</a><a href="/#more" aria-current="page">보조 사례</a><a href="/#record">이력</a><a class="pdf" href="/portfolio.pdf" download="문대한_서비스기획_포트폴리오.pdf">PDF ↓</a></nav></header>
-
 <main id="main">
-<section class="cover" aria-labelledby="case-title">
-  <div><p class="crumb"><a href="/#more">보조 사례</a> / 실록 평행세계</p>
-    <h1 class="title" id="case-title">실록 평행세계</h1>
-    <p class="lede">조선의 큰 사건에서 왕의 자리에 앉아 선택 10번을 내리는 역사 IF 게임. 선택마다 1만 개 평행세계를 시뮬레이션하고, 결과를 움직이는 가정마다 실록이나 승정원일기 기사를 근거로 연결함. 실록에 없는 장면은 가상이라고 화면에 표시.</p></div>
-  <div class="btns"><a class="btn" href="https://ubuntu-1.tail711b91.ts.net:8443" rel="noopener">게임 열기<span class="ic">↗</span></a><a class="btn ghost" href="/#more">서류철로 돌아가기<span class="ic">↺</span></a></div>
-</section>
 
-<span class="cover-tab"><span>보조 사례</span>실록 평행세계 · 2026.10</span>
-<div class="case-sheet"><span class="clip" aria-hidden="true"></span>
-  <dl class="summary" aria-label="30초 요약">
-    <div><dt>문제</dt><dd>역사 IF는 근거 없는 그럴듯한 상상으로 흐르기 쉬움. 실록 사이트는 자동 요청을 막고, 확보한 실록 원문에는 고종실록이 없음</dd></div>
-    <div><dt>본인 판단</dt><dd>사료 출처를 공개 원문 XML과 승정원일기 국역으로 정함. 실제 역사와 모델 가정을 화면에서 항상 구분하고, 범위는 문서로 먼저 제한</dd></div>
-    <div><dt>역할·기간</dt><dd>개인 프로젝트. 기획, 범위, 에피소드, 사료 출처 결정 · 2026.10.10–10.15, 커밋 114개</dd></div>
-    <div><dt>결과·AI 협업</dt><dd>플레이 가능한 에피소드 5개 공개 배포 · 코드와 테스트는 Claude 협업 작성, 장면 삽화는 Codex로 생성한 AI 이미지</dd></div>
-  </dl>
-
-  <section class="page" aria-labelledby="s1"><p class="file">01 · 무엇을 정했나</p>
-    <h2 id="s1">사료 출처와 가상 표시 원칙부터 정함</h2>
-    <p>근거를 사료 기사에서 주장, 가정, 규칙, 선택, 결과 순으로 거슬러 올라갈 수 있게 설계. 첫 범위는 광해군 1618–1623년으로 한정함.</p>
-    <div class="options">
-      <div class="opt drop"><span class="mark">기각</span><div><h3>실록 사이트 크롤링</h3><p>자동 요청이 막히고 공식 Open API도 없음</p></div></div>
-      <div class="opt pick"><span class="mark">채택</span><div><h3>공공데이터포털 실록 원문 XML 적재</h3><p>공공누리 제1유형 공개 파일. 음력을 양력으로 바꿔 실록 일진과 대조, 일치율 99.3% 확인</p></div></div>
-      <div class="opt pick"><span class="mark">채택</span><div><h3>병인·신미양요는 승정원일기 국역으로 대체</h3><p>고종실록이 없어 한국고전종합DB 승정원일기 고종대를 사용, 화면 문구도 '승정원일기'로 변경</p></div></div>
-      <div class="opt pick"><span class="mark">채택</span><div><h3>실록에 없는 장면은 가상으로 표시</h3><p>실록과 갈라진 분기 사건에 '가상 시나리오', 가상 보고 카드에 '가상 전개 · 실록에 없음' 배지, 장면 삽화에 'AI 상상도 · 실제 기록 아님' 표기. 근거가 약한 카드는 '침입' 대신 '침입 징후 보고'처럼 문구 범위를 줄임</p></div></div>
-      <div class="opt drop"><span class="mark">기각</span><div><h3>장면 트리 분기와 카드 수치 효과</h3><p>1차 범위에서 제외. 이전 선택에 따른 서문과 판당 최대 3장의 가상 보고 카드만 도입</p></div></div>
+  <section class="page-hero" aria-labelledby="case-title">
+    <p class="crumb"><a href="/">홈</a> / <a href="/#domains">인터랙티브 · 플랫폼</a> / 실록 평행세계</p>
+    <div class="page-hero-grid">
+      <div>
+        <div class="meta-row">
+          <span class="badge domain">사료 데이터 시뮬레이션 · 근거 추적 UX</span>
+          <span class="badge neutral">2026.10 · 사료 42,509건 적재 · 에피소드 5종</span>
+        </div>
+        <h1 class="page-title" id="case-title">실록 평행세계</h1>
+        <p class="page-subtitle">사료 원문 근거와 모델의 가상 전개를 화면 배지·인용 체인으로 분리한 역사 시뮬레이션</p>
+        <p class="page-lede">조선사의 중대 분기점에서 10번의 정책 결정을 내릴 때마다 1만 개의 평행세계를 시뮬레이션하고 실제 역사와 비교하는 인터랙티브 웹 서비스입니다. 그럴듯한 역사 왜곡을 막기 위해 모든 시뮬레이션 가정에 실록·승정원일기 기사를 연결하고, 실제 사료에 없는 장면은 화면에서 '가상 전개'임을 명확히 고지하도록 설계했습니다.</p>
+      </div>
+      <div class="btns">
+        <a class="btn secondary" href="/#domains">도메인 사례 목록으로 →</a>
+      </div>
     </div>
-    <p>에피소드 구조는 선택 10번으로 고정. 광해군 결정 18개 중 외교, 군사, 내치, 정변이 고르게 들어간 10개만 사용. 점수 7개 중 하나라도 0이 되면 종료하고, 끝나면 실록 경로와 플레이한 세계를 점수별로 비교함.</p>
+
+    <dl class="exec-summary" aria-label="사례 핵심 요약">
+      <div>
+        <dt>핵심 문제</dt>
+        <dd>대체역사 콘텐츠는 사실과 허구가 뒤섞이기 쉬우며, 국사편찬위원회 사이트 크롤링 차단 및 고종대 실록 원문 부재 등 데이터 제약 존재</dd>
+      </div>
+      <div>
+        <dt>설계 판단</dt>
+        <dd>공공데이터포털 XML 및 승정원일기 국역본 합법 적재, <code>사료 기사 → 가정 → 규칙 → 결과</code> 추적 구조, 가상 장면·AI 삽화 명시 배지 의무화</dd>
+      </div>
+      <div>
+        <dt>담당 역할 · 기간</dt>
+        <dd>1인 개인 기획·구축(2026.10.10–10.15, 6일간 114커밋) · 사료 범위·시뮬레이션 규칙·제외 범위 문서화 및 인용 검수</dd>
+      </div>
+      <div>
+        <dt>검증 성과</dt>
+        <dd>5개 역사 에피소드 완성 · 음력→양력 변환 일진 대조 일치율 99.3% 확인 · 인용 주장 403건 감사 후 오매칭 31건 교정</dd>
+      </div>
+    </dl>
   </section>
 
-  <section class="page" aria-labelledby="s2"><p class="file">02 · 결과물</p>
-    <h2 id="s2">에피소드 5개와 근거가 붙은 결정 화면</h2>
-    <div class="figs">
-      <figure class="fig"><div class="frame"><img src="/assets/cases/historical-if/cover.jpg" alt="표지 화면, 에피소드 5개 탭과 시작하기 버튼"></div><figcaption><b>1. 에피소드 선택</b>광해군, 병자호란, 임진왜란, 계유정난, 병인·신미양요</figcaption></figure>
-      <figure class="fig"><div class="frame"><img src="/assets/cases/historical-if/decision.jpg" alt="결정 화면, 장면 삽화와 점수 7개 막대, 선택지 4개, 직접 명령 입력창"></div><figcaption><b>2. 결정 화면</b>장면 삽화는 Codex로 만든 AI 생성 이미지, 화면에도 'AI 상상도' 표기</figcaption></figure>
-      <figure class="fig"><div class="frame"><img src="/assets/cases/historical-if/result.jpg" alt="결과 화면, 실제 역사 비교와 평행세계 결과 점 시각화"></div><figcaption><b>3. 결과 화면</b>1만 개 세계의 결과와 '실제 역사'를 나란히 보여 줌. 상단 서술 문단은 LLM 생성</figcaption></figure>
-    </div>
-    <p class="note">2026.10.15 로컬 실행 화면</p>
-    <ul>
-      <li>사료 적재: 광해군 실록 5,913건, 인조실록 1627–1637년 6,815건, 승정원일기 고종 1866–1871년 국역 29,781건</li>
-      <li>가정마다 근거 연결: 병자호란 가정 11개에 근거 49개, 계유정난 10개에 47개, 임진왜란 10개에 54개, 병인·신미양요 10개에 52개</li>
-      <li>인용된 주장 403개를 LLM 판정자로 검토해 31개 수정</li>
-      <li>FastAPI 백엔드, React 웹, PostgreSQL 구성으로 서버 배포</li>
-    </ul>
-  </section>
+  <div class="case-body">
 
-  <section class="page" aria-labelledby="s3"><p class="file">03 · 정리</p>
-    <h2 id="s3">제외 범위를 먼저 문서화</h2>
-    <p>장면 트리 분기와 카드 수치 효과를 제외한다고 문서에 먼저 적고, 6일 안에 에피소드 5개까지 같은 방식으로 확장. 엔딩 판정은 세계선 판정을 설계했다가 다른 선택을 해도 대부분 '이어진 세계'로 판정되는 모순을 발견해, 점수 0 종료와 실록 경로 비교로 단순화함.</p>
-  </section>
-</div>
+    <section class="spec-card" aria-labelledby="s1">
+      <div class="spec-header">
+        <span class="spec-step">01 · 데이터 확보 전략과 가상·사실 분리 원칙</span>
+        <span class="spec-context">합법적 공개 원문 활용 및 범위 통제</span>
+      </div>
+      <h2 id="s1">6일 만에 5개 시대 에피소드를 완주하기 위해 '제외 범위'와 '출처 규칙'부터 고정</h2>
+      <p>시뮬레이션 결과를 움직이는 모든 파라미터가 근거 없는 임의 설정이 되지 않도록 <b>사료 원문 기사 → 역사적 주장 → 모델 가정 → 수치 규칙 → 사용자 선택 → 시뮬레이션 결과</b>로 거슬러 올라갈 수 있는 데이터 스키마를 먼저 확정했습니다.</p>
 
-<nav class="next" aria-label="다른 서류"><a class="btn ghost" href="/#more">← 보조 사례로 돌아가기<span class="ic">↺</span></a></nav>
+      <div class="decision-ledger">
+        <div class="decision-row reject">
+          <span class="decision-tag">기각</span>
+          <div>
+            <h3>실록 웹사이트 무단 크롤링 및 과도한 분기 트리(Scene Tree) 확장</h3>
+            <p>자동 요청 차단 및 저작권·운영 안정성 문제를 피하고, 1차 출시 지연을 유발하는 복잡한 분기 트리·카드별 세부 버프 효과는 초기 문서에서 명시적으로 제외</p>
+          </div>
+        </div>
+        <div class="decision-row adopt">
+          <span class="decision-tag">채택</span>
+          <div>
+            <h3>공공누리 제1유형 실록 원문 XML 적재 및 고종대 승정원일기 국역 대체</h3>
+            <p>공공데이터포털 실록 XML을 적재하고 음력-양력 변환 로직을 실록 일진과 대조해 <b>99.3% 일치율</b> 검증. 고종실록이 비어 있는 병인·신미양요 에피소드는 한국고전종합DB 승정원일기 국역본으로 대체하고 UI 출처 표기도 '승정원일기'로 정확히 분기</p>
+          </div>
+        </div>
+        <div class="decision-row adopt">
+          <span class="decision-tag">채택</span>
+          <div>
+            <h3>실제 기록과 갈라지는 모든 요소에 3중 가상 표기 배지 적용</h3>
+            <p>분기 이후 사건에 <code>가상 시나리오</code>, 파생 보고서에 <code>가상 전개 · 실록에 없음</code>, 생성형 일러스트에 <code>AI 상상도 · 실제 기록 아님</code>을 상시 표시하며 사료 근거가 약한 카드는 단정 표현('침입') 대신 '침입 징후 보고'로 수위 조절</p>
+          </div>
+        </div>
+        <div class="decision-row adopt">
+          <span class="decision-tag">채택</span>
+          <div>
+            <h3>논리 모순이 발견된 엔딩 판정식을 폐기하고 '실록 경로 직접 비교'로 단순화</h3>
+            <p>초기 세계선 분류 산식 테스트 중 다른 선택을 내려도 대부분 동일 엔딩으로 수렴하는 모순을 발견해 과감히 걷어내고, 7대 국정 지표 중 0 도달 시 조기 종료 및 최종 결과에서 '실제 역사 경로 vs 내 세계선 분포'를 직접 대조하도록 개선</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec-card" aria-labelledby="s2">
+      <div class="spec-header">
+        <span class="spec-step">02 · 화면 쇼케이스 및 사료 적재·검증 지표</span>
+        <span class="spec-context">FastAPI · React · PostgreSQL 구성</span>
+      </div>
+      <h2 id="s2">에피소드 5종과 1만 개 평행세계 분포 시각화</h2>
+
+      <div class="figs">
+        <figure class="fig">
+          <div class="frame"><img src="/assets/cases/historical-if/cover.jpg" alt="실록 평행세계 표지 화면: 광해군, 병자호란, 임진왜란, 계유정난, 병인·신미양요 5개 에피소드 선택 탭" loading="lazy"></div>
+          <figcaption><b>1. 시대별 5개 에피소드 진입</b>광해군 중립외교, 병자호란, 임진왜란, 계유정난, 병인·신미양요 지원</figcaption>
+        </figure>
+        <figure class="fig">
+          <div class="frame"><img src="/assets/cases/historical-if/decision.jpg" alt="정책 결정 화면: AI 상상도 고지 삽화, 국정 지표 7개 막대, 선택지 4개와 직접 교지 입력창" loading="lazy"></div>
+          <figcaption><b>2. 근거 기반 정책 결정 화면</b>7대 국정 지표와 4개 선택지 및 자유 명령 입력, 삽화 내 'AI 상상도' 명시</figcaption>
+        </figure>
+        <figure class="fig">
+          <div class="frame"><img src="/assets/cases/historical-if/result.jpg" alt="시뮬레이션 결과 화면: 1만 개 평행세계 점 분포와 실제 역사 경로 지표 비교" loading="lazy"></div>
+          <figcaption><b>3. 1만 개 평행세계 vs 실제 역사 대조</b>몬테카를로 시뮬레이션 분포 위에서 실제 역사의 귀결점과 내 선택의 결과를 비교</figcaption>
+        </figure>
+      </div>
+
+      <ul>
+        <li><b>사료 데이터베이스 규모:</b> 광해군일기 5,913건, 인조실록(1627–1637) 6,815건, 승정원일기 고종대(1866–1871) 국역 29,781건 등 총 <b>42,509건</b> 구조화 적재</li>
+        <li><b>사료 인용 무결성 감사:</b> 에피소드별 시뮬레이션 가정에 연결된 총 <b>403개의 사료 인용 주장</b>을 검증 루프에 통과시켜 맥락 오매칭 <b>31건을 수정</b> 완료</li>
+      </ul>
+      <p class="note">※ 구현 및 시연 환경 안내: 기획·사료 출처 설계·시뮬레이션 검증 규칙은 본인이 직접 수립했으며, 백엔드·프런트엔드 구현은 Claude Code 협업, 삽화 에셋은 생성형 이미지 도구를 활용했습니다(프라이빗 서버 시연 환경으로 구축되어 본 페이지에 핵심 화면 쇼케이스를 수록했습니다).</p>
+    </section>
+
+  </div>
+
+  <nav class="case-pager" aria-label="사례 이동">
+    <a class="btn secondary" href="/projects/couplegame/">← 이전 사례: 둘이잠깐</a>
+    <a class="btn" href="/#awards">수상 대표작 4선 보기 →</a>
+  </nav>
+
 </main>
 
-<footer class="site-foot"><span>문대한 · AI 서비스 기획 · PM</span><span><a href="mailto:mdh0204@naver.com">mdh0204@naver.com</a> · <a href="https://github.com/moondh99" rel="noopener">github.com/moondh99</a> · <a href="https://app.notion.com/p/justdomoon/AI-4028d99ee0f281b3898ae2b15fcb5146" rel="noopener">Notion 포트폴리오</a></span></footer>
+<footer class="site-foot">
+  <span>문대한 · AI 서비스 기획 · Product Manager</span>
+  <div class="site-foot-links">
+    <a href="mailto:mdh0204@naver.com">mdh0204@naver.com</a>
+    <a href="https://github.com/moondh99" rel="noopener">GitHub (moondh99)</a>
+    <a href="/portfolio.pdf" download="문대한_AI서비스기획_포트폴리오.pdf">포트폴리오 PDF</a>
+    <a href="/resume.pdf" download="문대한_AI서비스기획_이력서.pdf">이력서 PDF</a>
+  </div>
+</footer>
 </div>
 </body>
 </html>

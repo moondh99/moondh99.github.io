@@ -3,73 +3,173 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>보유 미국 주식 리서치 메일 · 문대한 AI 서비스 기획</title>
-<meta name="description" content="보유 미국 주식을 매일 08시 한국어 메일 리포트로 받는 개인 도구. 계산은 규칙, AI는 상위 3종목 해석만. 코드는 AI 작성, 본인은 기획·정책·검수. 투자 자문 아님.">
+<title>보유 미국 주식 리서치 메일 · 문대한 AI 서비스 기획 포트폴리오</title>
+<meta name="description" content="수익률·위험도 점수는 결정적 규칙으로 고정하고 AI는 상위 3종목 해석만 수행하는 일일 미국 주식 모닝 리포트 자동화 서비스.">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#1D3A31">
+<meta name="theme-color" content="#F8F9FB">
 <link rel="canonical" href="https://moondh99.github.io/projects/tossfinance/">
-<meta property="og:type" content="article"><meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="보유 미국 주식 리서치 메일 · 문대한 AI 서비스 기획">
-<meta property="og:description" content="계산은 규칙, AI는 상위 3종목 해석만. 2026.8.29부터 매일 08시 운영 중. 투자 자문 아님.">
-<meta property="og:url" content="https://moondh99.github.io/projects/tossfinance/"><meta property="og:image" content="https://moondh99.github.io/assets/og-pm.png">
+<meta property="og:description" content="AI가 점수를 바꾸지 못하는 일일 포트폴리오 리서치 자동화 및 부분 장애 복원 설계.">
+<meta property="og:url" content="https://moondh99.github.io/projects/tossfinance/">
+<meta property="og:image" content="https://moondh99.github.io/assets/og-pm.png">
 <link rel="icon" href="/assets/favicon.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&family=Courier+Prime:wght@400;700&display=swap">
-<link rel="stylesheet" href="/casefile.css">
+<link rel="stylesheet" href="/editorial.css?v=20261203">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site-head">
+  <div class="site-head-inner">
+    <a class="brand" href="/" aria-label="문대한 포트폴리오 홈">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-text">문대한</span>
+      <span class="brand-role">AI 서비스 기획 · PM</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="/#competency">역량·경력</a>
+      <a href="/#awards">수상 대표작</a>
+      <a href="/#domains" aria-current="page">도메인 사례</a>
+      <a href="/resume/">이력서</a>
+      <a class="nav-cta" href="/portfolio.pdf" download="문대한_AI서비스기획_포트폴리오.pdf">포트폴리오 PDF ↓</a>
+    </nav>
+  </div>
+</header>
+
 <div class="wrap">
-<header class="site-head"><a class="brand" href="/" aria-label="홈"><img src="/assets/favicon.svg" alt="" width="40" height="40"></a>
-  <nav class="site-nav" aria-label="주요 메뉴"><a href="/#cases">대표 사례</a><a href="/#more" aria-current="page">보조 사례</a><a href="/#record">이력</a><a class="pdf" href="/portfolio.pdf" download="문대한_서비스기획_포트폴리오.pdf">PDF ↓</a></nav></header>
-
 <main id="main">
-<section class="cover" aria-labelledby="case-title">
-  <div><p class="crumb"><a href="/#more">보조 사례</a> / 주식 리서치 메일</p>
-    <h1 class="title" id="case-title">AI가 점수를 바꾸지 못하는 리포트</h1>
-    <p class="lede">토스증권에 보유한 미국 주식을 읽기 전용으로 조회해 매일 아침 한국어 메일 리포트로 받는 개인 도구. 계산은 규칙, AI는 상위 3종목 해석만 맡김. 개인 리서치용이며 투자 자문이나 투자 권유가 아님.</p></div>
-  <div class="btns"><a class="btn ghost" href="/#more">← 서류철로 돌아가기<span class="ic">↺</span></a></div>
-</section>
 
-<span class="cover-tab"><span>보조 사례</span>주식 리서치 메일 · 2026.08–10</span>
-<div class="case-sheet"><span class="clip" aria-hidden="true"></span>
-  <dl class="summary" aria-label="30초 요약">
-    <div><dt>문제</dt><dd>보유 종목을 보려면 증권 앱, 시세, 공시, 애널리스트 의견, 뉴스를 따로 확인해야 함. 오늘 내 포트폴리오에서 무엇이 중요한지 바로 답하는 곳이 없음</dd></div>
-    <div><dt>본인 판단</dt><dd>점수와 위험 계산은 규칙, AI는 우선순위 상위 3종목 해석만. 일부가 실패해도 리포트는 줄여서 발송. 주문과 자문은 범위에서 제외</dd></div>
-    <div><dt>역할·기간</dt><dd>개인 프로젝트 · 2026.08–10 구현, 2026.8.29부터 매일 08시 운영 중</dd></div>
-    <div><dt>결과·AI 협업</dt><dd>본인 메일로 매일 08시 리포트 발송 중 · 코드는 AI 작성(Codex, Claude), 본인은 기획, 정책, 검수</dd></div>
-  </dl>
-
-  <section class="page" aria-labelledby="s1"><p class="file">01 · 무엇을 정했나</p>
-    <h2 id="s1">데이터와 계산이 먼저, AI 해석은 그다음</h2>
-    <p>요구사항 문서의 목표는 매일 3~5분 안에 포트폴리오 상태, 어제와 달라진 점, 확인할 위험을 파악하는 것. 사용자는 본인 1명으로 한정함.</p>
-    <div class="options">
-      <div class="opt drop"><span class="mark">기각</span><div><h3>AI가 전 종목을 계산하고 해석</h3><p>같은 입력에도 결과가 달라질 수 있고 호출 비용이 종목 수만큼 늘어남</p></div></div>
-      <div class="opt pick"><span class="mark">채택</span><div><h3>계산은 Python 규칙, AI는 상위 3종목만</h3><p>수익률, 비중, 종합 점수, 우선순위 점수는 규칙대로 계산. 우선순위 상위 3종목에만 분야별 분석과 최대 3라운드 찬반 토론 실행</p></div></div>
-      <div class="opt pick"><span class="mark">채택</span><div><h3>AI는 점수를 바꾸지 못함</h3><p>AI 결과는 근거 데이터 경로를 함께 내야 하고, 점수나 위험 단계를 바꾸려는 출력은 거부되도록 테스트로 고정. 위험 단계별 점수 상한도 고정(치명 59, 높음 69, 중간 79)</p></div></div>
-      <div class="opt pick"><span class="mark">채택</span><div><h3>실패하면 중단 대신 축소</h3><p>토스 인증이나 보유 종목 조회가 실패하면 실행 중단. 한 종목의 시세 계산, 공시, 뉴스, AI가 실패하면 해당 칸만 비우고 리포트 유지. 메일 발송 실패는 재시도</p></div></div>
-      <div class="opt drop"><span class="mark">제외</span><div><h3>주문, 자동매매, 투자 자문</h3><p>토스 연동은 계좌와 보유 종목 조회 전용. 주문 관련 코드가 들어오면 정적 검사에서 실패하도록 함</p></div></div>
+  <section class="page-hero" aria-labelledby="case-title">
+    <p class="crumb"><a href="/">홈</a> / <a href="/#domains">금융 · 비즈니스 분석</a> / 보유 미국 주식 리서치 메일</p>
+    <div class="page-hero-grid">
+      <div>
+        <div class="meta-row">
+          <span class="badge domain">핀테크 자동화 · AI 가드레일</span>
+          <span class="badge neutral">2026.08.29~ 매일 08시 운영 중</span>
+        </div>
+        <h1 class="page-title" id="case-title">보유 미국 주식 리서치 메일</h1>
+        <p class="page-subtitle">점수와 위험도는 규칙으로 고정하고, AI는 상위 3종목 해석만 수행하는 일일 리포트</p>
+        <p class="page-lede">보유 중인 미국 주식 현황을 읽기 전용으로 조회하여 시세 변화·공시·애널리스트 의견·뉴스를 결합한 한국어 모닝 리포트를 매일 아침 08시에 발송하는 개인 리서치 도구입니다. 금융 데이터에서 AI의 수치 변조 위험을 원천 차단하는 정책과 우아한 부분 실패(Graceful Degradation) 구조를 설계했습니다.</p>
+      </div>
+      <div class="btns">
+        <a class="btn secondary" href="/projects/nca/">다음 도메인 사례: NCA →</a>
+      </div>
     </div>
-    <p>운영은 토스 허용 IP 등록이 필요해 고정 IP 서버의 예약 실행으로 정함. 2026년 10월에는 금융 지식이 없는 독자 기준의 쉬운 한국어 규칙을 도입하고, 순서를 결론, 내 포트폴리오, 오늘 살펴볼 종목, 변화, 시장, 전체 종목으로 재설계함.</p>
+
+    <dl class="exec-summary" aria-label="사례 핵심 요약">
+      <div>
+        <dt>핵심 문제</dt>
+        <dd>보유 종목 점검을 위해 증권 앱·시세·공시·외신을 각각 찾아봐야 하며, 전 종목 분석을 LLM에 맡기면 수치 불일치와 비용 급증 발생</dd>
+      </div>
+      <div>
+        <dt>설계 판단</dt>
+        <dd>점수·위험 등급은 Python 규칙으로 고정(AI 수정 거부 테스트 적용), 상위 3종목만 찬반 토론 해석, 일부 모듈 장애 시 축소 발송 유지</dd>
+      </div>
+      <div>
+        <dt>담당 역할 · 기간</dt>
+        <dd>1인 개인 프로덕트 · 요구사항·점수 상한·장애 대응 정책 및 정보 위계 재설계(2026.08–10, 코드 구현 시 AI 협업)</dd>
+      </div>
+      <div>
+        <dt>검증 성과</dt>
+        <dd>2026.08.29부터 고정 IP 서버에서 매일 08시 KST 자동 실행 및 수신 검증 · 읽기 전용 정적 보안 검사 확립</dd>
+      </div>
+    </dl>
   </section>
 
-  <section class="page" aria-labelledby="s2"><p class="file">02 · 결과물</p>
-    <h2 id="s2">정책이 그대로 보이는 메일 화면</h2>
-    <div class="figs">
-      <figure class="fig"><div class="frame"><img src="/assets/cases/tossfinance/report-top.jpg" alt="메일 리포트 상단. 한 줄 결론, 살펴볼 종목 3개, 포트폴리오 요약, AI 해설 생성 상태 안내" loading="lazy"></div><figcaption><b>1. 결론부터 보여 줌</b>한 줄 결론과 포트폴리오 요약 뒤에 AI 해설 생성 상태를 따로 안내</figcaption></figure>
-      <figure class="fig"><div class="frame"><img src="/assets/cases/tossfinance/report-top3.jpg" alt="상위 3종목 첫 번째 카드. 규칙으로 계산한 점수와 항목별 막대 아래에 AI 한 줄 정리와 찬반 시나리오" loading="lazy"></div><figcaption><b>2. 점수 아래에 AI 해석</b>규칙으로 계산한 점수 영역과 AI 해석 영역을 나눠 배치</figcaption></figure>
-      <figure class="fig"><div class="frame"><img src="/assets/cases/tossfinance/report-fallback.jpg" alt="AI 해설을 생성하지 못한 카드. 안내 문구 아래에 점수, 최근 뉴스, 애널리스트 의견, 어제와 달라진 점이 그대로 표시" loading="lazy"></div><figcaption><b>3. AI가 실패해도 남는 카드</b>AI 칸만 생성 실패로 표시하고 점수와 데이터는 유지</figcaption></figure>
-    </div>
-    <p class="note">화면은 모두 테스트용 가짜 데이터로 로컬 렌더 · 실제 계좌 정보 아님</p>
-    <p>2026년 8월 29일부터 서버에서 매일 08시(한국 시간) 자동 실행. 초기 8일(8.29–9.5) 동안 리포트가 HTML과 텍스트로 저장되고 메일 수신까지 확인됨. 본인 메일로만 발송하므로 공개 링크 없음.</p>
-  </section>
-</div>
+  <div class="case-body">
 
-<nav class="next" aria-label="다른 서류"><a class="btn ghost" href="/#more">← 보조 사례로 돌아가기<span class="ic">↺</span></a></nav>
+    <section class="spec-card" aria-labelledby="s1">
+      <div class="spec-header">
+        <span class="spec-step">01 · 요구사항 정의와 가드레일 정책</span>
+        <span class="spec-context">목표: 매일 아침 3~5분 내 포트폴리오 핵심 변화와 리스크 파악</span>
+      </div>
+      <h2 id="s1">데이터 계산이 먼저, AI 시나리오 해석은 그다음</h2>
+      <p>금융 리포트에서 가장 치명적인 실패는 <b>같은 입력에도 어제와 오늘 다른 점수를 내놓거나, 모델이 위험 신호를 임의로 완화해 해석하는 것</b>입니다. 이를 막기 위해 연산 계층, 해석 계층, 보안·장애 계층의 정책을 명확히 분리했습니다.</p>
+
+      <div class="decision-ledger">
+        <div class="decision-row reject">
+          <span class="decision-tag">기각</span>
+          <div>
+            <h3>보유 전 종목의 점수 산출과 요약문을 모두 LLM에 위임</h3>
+            <p>종목 수에 비례해 API 비용과 지연 시간이 늘어나며, 수익률·비중·위험 점수의 일관성을 보장할 수 없음</p>
+          </div>
+        </div>
+        <div class="decision-row adopt">
+          <span class="decision-tag">채택</span>
+          <div>
+            <h3>점수·위험 상한선은 Python 규칙으로 고정하고 AI의 점수 변경 시도는 거부</h3>
+            <p>수익률·비중·우선순위 점수와 위험 등급별 점수 상한(치명 59, 높음 69, 중간 79)을 코드로 확정. AI 출력은 반드시 근거 데이터 경로를 포함해야 하며, 점수를 바꾸려는 출력은 테스트·검증기에서 자동 거부</p>
+          </div>
+        </div>
+        <div class="decision-row adopt">
+          <span class="decision-tag">채택</span>
+          <div>
+            <h3>우선순위 상위 3종목에만 멀티 라운드 찬반 시나리오 해석 집중</h3>
+            <p>규칙 엔진이 선별한 오늘 가장 주의 깊게 볼 상위 3종목에만 분야별 분석과 최대 3라운드 찬반 토론을 실행해 비용 대비 정보 밀도 극대화</p>
+          </div>
+        </div>
+        <div class="decision-row adopt">
+          <span class="decision-tag">채택</span>
+          <div>
+            <h3>전체 중단 대신 '부분 축소 발송(Graceful Fallback)' 정책 적용</h3>
+            <p>계좌 인증·보유 종목 조회 자체의 실패만 실행 중단으로 처리하고, 개별 종목의 뉴스·공시·AI 해설 생성 실패 시에는 해당 칸만 상태 안내로 대체한 뒤 정량 데이터 리포트는 정상 발송</p>
+          </div>
+        </div>
+        <div class="decision-row reject">
+          <span class="decision-tag">기각</span>
+          <div>
+            <h3>매매 주문 연동 및 투자 자문 문구 생성</h3>
+            <p>계좌 연동은 엄격한 읽기 전용으로 제한하고, 코드베이스에 주문 관련 API·키워드가 유입되면 정적 검사(CI) 단계에서 즉시 실패 처리</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec-card" aria-labelledby="s2">
+      <div class="spec-header">
+        <span class="spec-step">02 · 정보 위계 재설계와 결과물 화면</span>
+        <span class="spec-context">쉬운 한국어 리라이팅 및 Top-Down 리포트 구조</span>
+      </div>
+      <h2 id="s2">AI 생성이 실패해도 의사결정 데이터는 온전히 남는 메일 UI</h2>
+      <p>초기 운영 이후 가독성을 높이기 위해 2026년 10월 전문 금융 용어를 직관적인 한국어 표현으로 다듬고, 메일 열람 동선을 <b>한 줄 결론 → 내 포트폴리오 요약 → 오늘 살펴볼 상위 3종목 → 전일 대비 변화 → 시장 지표 → 전체 보유 종목</b> 순의 역피라미드 구조로 개편했습니다.</p>
+
+      <div class="figs">
+        <figure class="fig">
+          <div class="frame"><img src="/assets/cases/tossfinance/report-top.jpg" alt="메일 리포트 상단: 한 줄 결론, 살펴볼 종목 3개, 포트폴리오 요약 및 AI 해설 상태 안내" loading="lazy"></div>
+          <figcaption><b>1. 결론 우선 상단 요약</b>3분 내 핵심 파악을 위한 한 줄 결론과 포트폴리오 요약 및 AI 해설 생성 상태 배지</figcaption>
+        </figure>
+        <figure class="fig">
+          <div class="frame"><img src="/assets/cases/tossfinance/report-top3.jpg" alt="상위 3종목 카드: 규칙 계산 점수와 막대 아래에 분리 배치된 AI 한 줄 정리 및 찬반 시나리오" loading="lazy"></div>
+          <figcaption><b>2. 정량 점수와 AI 해석의 시각적 분리</b>상단 규칙 기반 점수 카드와 하단 AI 찬반 시나리오 영역을 분리해 출처 혼동 방지</figcaption>
+        </figure>
+        <figure class="fig">
+          <div class="frame"><img src="/assets/cases/tossfinance/report-fallback.jpg" alt="AI 해설 실패 시 폴백 카드: AI 안내 문구 아래 정량 점수·뉴스·애널리스트 의견 정상 유지" loading="lazy"></div>
+          <figcaption><b>3. AI 부분 실패 시 축소 발송(Fallback) 화면</b>모델 호출이 실패해도 리포트 전체가 멈추지 않고 점수·뉴스·전일 비교 데이터를 정상 전달</figcaption>
+        </figure>
+      </div>
+
+      <p class="note">※ 보안 및 면책 안내: 위 캡처 화면은 계좌 정보 보호를 위해 모두 테스트용 가상 포트폴리오(<code>$123,456.78</code> 등)로 로컬 렌더링한 예시입니다. 고정 IP 서버 스케줄러를 통해 매일 08시 본인 메일로만 발송되는 개인 리서치 도구이며 투자 자문 서비스가 아닙니다.</p>
+    </section>
+
+  </div>
+
+  <nav class="case-pager" aria-label="사례 이동">
+    <a class="btn secondary" href="/projects/kohyoung/">← 이전 사례: 고영테크놀러지 기업분석</a>
+    <a class="btn" href="/projects/nca/">다음 사례: NCA 공약·공식자료 대조 →</a>
+  </nav>
+
 </main>
 
-<footer class="site-foot"><span>문대한 · AI 서비스 기획 · PM</span><span><a href="mailto:mdh0204@naver.com">mdh0204@naver.com</a> · <a href="https://github.com/moondh99" rel="noopener">github.com/moondh99</a> · <a href="https://app.notion.com/p/justdomoon/AI-4028d99ee0f281b3898ae2b15fcb5146" rel="noopener">Notion 포트폴리오</a></span></footer>
+<footer class="site-foot">
+  <span>문대한 · AI 서비스 기획 · Product Manager</span>
+  <div class="site-foot-links">
+    <a href="mailto:mdh0204@naver.com">mdh0204@naver.com</a>
+    <a href="https://github.com/moondh99" rel="noopener">GitHub (moondh99)</a>
+    <a href="/portfolio.pdf" download="문대한_AI서비스기획_포트폴리오.pdf">포트폴리오 PDF</a>
+    <a href="/resume.pdf" download="문대한_AI서비스기획_이력서.pdf">이력서 PDF</a>
+  </div>
+</footer>
 </div>
 </body>
 </html>

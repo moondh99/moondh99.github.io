@@ -1,3 +1,65 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><title>포트폴리오 공유 이미지</title>
-<style>@font-face{font-family:Pretendard;src:url(PretendardVariable.woff2);font-weight:45 920}*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;background:#f7f7f5;color:#1d2320;font-family:Pretendard,sans-serif;padding:64px;overflow:hidden}small{color:#0e6e5c;font-size:22px;font-weight:700;letter-spacing:3px}h1{font-size:68px;line-height:1.18;letter-spacing:-3px;margin:35px 0 20px}p{font-size:27px;color:#5b645f;line-height:1.6;margin:0}.layout{display:flex;gap:44px;align-items:center}.copy{width:600px}.board{width:390px;border:1px solid #e3e6e2;border-radius:16px;background:#fff;padding:20px}.board img{width:100%;display:block}.caption{font-size:16px;color:#5b645f;margin-top:16px}.footer{position:absolute;top:540px;font-size:20px;color:#0e6e5c;font-weight:600}</style>
-<div class="layout"><div class="copy"><small>SERVICE PLANNING / PM</small><h1>문대한<br>서비스 기획 포트폴리오</h1><p>문제 정의 · 지표 설계 · 이해관계자 정렬<br>프로젝트의 결정과 공개 산출물을 소개합니다.</p></div><div class="board"><img src="dearlog-journey-preview.svg" alt="Dear Log 사용자 여정 설계 시안"><p class="caption">Dear Log · 사용자 여정 설계 시안</p></div></div><div class="footer">moondh99.github.io</div>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>포트폴리오 공유 미리보기</title>
+<style>
+@font-face { font-family: Pretendard; src: url(/assets/PretendardVariable.woff2) format("woff2"); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  width: 1200px;
+  height: 630px;
+  overflow: hidden;
+  background: #F8F9FB;
+  color: #12161F;
+  font-family: Pretendard, sans-serif;
+  padding: 52px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 8px solid #1B4B82;
+}
+.top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid #C9D2E0; }
+.top .role { font-size: 18px; font-weight: 700; color: #1B4B82; }
+.top .url { font-size: 18px; font-weight: 600; color: #667285; }
+.mid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 44px; align-items: center; }
+h1 { font-size: 46px; font-weight: 800; line-height: 1.24; letter-spacing: -0.03em; color: #12161F; }
+.lede { margin-top: 18px; font-size: 20px; line-height: 1.55; color: #3E4756; word-break: keep-all; }
+.who { margin-top: 26px; font-size: 24px; font-weight: 800; color: #12161F; }
+.who span { font-size: 18px; font-weight: 500; color: #667285; margin-left: 10px; }
+.card { background: #FFFFFF; border: 1px solid #C9D2E0; border-radius: 16px; padding: 26px 28px; }
+.card-title { font-size: 15px; font-weight: 700; color: #1B4B82; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #E2E7EF; }
+.list { list-style: none; }
+.list li { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid #E2E7EF; font-size: 19px; font-weight: 700; }
+.list li:last-child { border-bottom: 0; }
+.tag { padding: 4px 10px; border-radius: 5px; background: #FDF5E6; border: 1px solid #EED6A8; color: #854D00; font-size: 14px; font-weight: 700; }
+.foot { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid #E2E7EF; font-size: 17px; color: #667285; font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <span class="role">AI SERVICE PLANNER · PRODUCT MANAGER</span>
+    <span class="url">moondh99.github.io</span>
+  </div>
+  <div class="mid">
+    <div>
+      <h1>불확실한 AI를<br>검증 가능한 제품 정책과<br>화면으로 설계합니다</h1>
+      <p class="lede">셀렉트스타 LLM 검수 실무 · 메이저 수상 4선 · 도메인 사례 8선</p>
+      <p class="who">문대한<span>AI 서비스 기획 · PM</span></p>
+    </div>
+    <div class="card">
+      <div class="card-title">AWARD-WINNING FLAGSHIP CASES</div>
+      <ul class="list">
+        <li><span>하루설계 (Haru)</span><span class="tag">해커톤 최우수상</span></li>
+        <li><span>Dear Log (디어로그)</span><span class="tag">캡스톤 대상</span></li>
+        <li><span>탈 수 있을까?</span><span class="tag">양주시 AI 최우수상</span></li>
+        <li><span>온통청년</span><span class="tag">연구 랩업 대상</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot">
+    <span>금융·비즈니스 분석 · 공공 데이터 검증 · 인터랙티브 플랫폼</span>
+    <span>mdh0204@naver.com</span>
+  </div>
+</body>
+</html>
