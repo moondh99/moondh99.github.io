@@ -49,8 +49,7 @@
           <span class="badge neutral">2026.10 · 사료 42,509건 적재 · 에피소드 5종</span>
         </div>
         <h1 class="page-title" id="case-title">실록 평행세계</h1>
-        <p class="page-subtitle">사료 원문 근거와 모델의 가상 전개를 화면 배지·인용 체인으로 분리한 역사 시뮬레이션</p>
-        <p class="page-lede">조선사의 중대 분기점에서 10번의 정책 결정을 내릴 때마다 1만 개의 평행세계를 시뮬레이션하고 실제 역사와 비교하는 인터랙티브 웹 서비스입니다. 그럴듯한 역사 왜곡을 막기 위해 모든 시뮬레이션 가정에 실록·승정원일기 기사를 연결하고, 실제 사료에 없는 장면은 화면에서 '가상 전개'임을 명확히 고지하도록 설계했습니다.</p>
+        <p class="page-subtitle">사료 근거와 가상 전개를 배지·인용으로 분리한 역사 시뮬레이션</p>
       </div>
       <div class="btns">
         <a class="btn secondary" href="/#domains">도메인 사례 목록으로 →</a>
@@ -59,20 +58,20 @@
 
     <dl class="exec-summary" aria-label="사례 핵심 요약">
       <div>
-        <dt>핵심 문제</dt>
-        <dd>대체역사 콘텐츠는 사실과 허구가 뒤섞이기 쉬우며, 국사편찬위원회 사이트 크롤링 차단 및 고종대 실록 원문 부재 등 데이터 제약 존재</dd>
+        <dt>문제</dt>
+        <dd>대체역사는 사실·허구 혼재 · 국사편찬위 크롤링 차단, 고종대 실록 부재</dd>
       </div>
       <div>
-        <dt>설계 판단</dt>
-        <dd>공공데이터포털 XML 및 승정원일기 국역본 합법 적재, <code>사료 기사 → 가정 → 규칙 → 결과</code> 추적 구조, 가상 장면·AI 삽화 명시 배지 의무화</dd>
+        <dt>판단</dt>
+        <dd>공공 XML 적재 · <code>사료 → 가정 → 규칙 → 결과</code> 추적 · 가상 배지</dd>
       </div>
       <div>
-        <dt>담당 역할 · 기간</dt>
-        <dd>1인 개인 기획·구축(2026.10.10–10.15, 6일간 114커밋) · 사료 범위·시뮬레이션 규칙·제외 범위 문서화 및 인용 검수</dd>
+        <dt>역할 · 기간</dt>
+        <dd>1인 기획·구축 · 범위·규칙 문서화, 인용 검수 · 2026.10.10–10.15(6일, 114커밋)</dd>
       </div>
       <div>
-        <dt>검증 성과</dt>
-        <dd>5개 역사 에피소드 완성 · 음력→양력 변환 일진 대조 일치율 99.3% 확인 · 인용 주장 403건 감사 후 오매칭 31건 교정</dd>
+        <dt>결과</dt>
+        <dd>에피소드 5개 · 음력→양력 일진 일치율 99.3% · 인용 403건 감사, 31건 교정</dd>
       </div>
     </dl>
   </section>
@@ -81,39 +80,41 @@
 
     <section class="spec-card" aria-labelledby="s1">
       <div class="spec-header">
-        <span class="spec-step">01 · 데이터 확보 전략과 가상·사실 분리 원칙</span>
-        <span class="spec-context">합법적 공개 원문 활용 및 범위 통제</span>
+        <span class="spec-step">01 · 데이터 확보와 사실·가상 분리</span>
+        <span class="spec-context">합법 공개 원문 · 범위 통제</span>
       </div>
-      <h2 id="s1">6일 만에 5개 시대 에피소드를 완주하기 위해 '제외 범위'와 '출처 규칙'부터 고정</h2>
-      <p>시뮬레이션 결과를 움직이는 모든 파라미터가 근거 없는 임의 설정이 되지 않도록 <b>사료 원문 기사 → 역사적 주장 → 모델 가정 → 수치 규칙 → 사용자 선택 → 시뮬레이션 결과</b>로 거슬러 올라갈 수 있는 데이터 스키마를 먼저 확정했습니다.</p>
+      <h2 id="s1">6일에 5개 에피소드: 제외 범위·출처 규칙부터 고정</h2>
+      <ul>
+        <li>임의 파라미터 방지: <b>사료 기사 → 주장 → 가정 → 규칙 → 선택 → 결과</b> 추적 스키마 선확정</li>
+      </ul>
 
       <div class="decision-ledger">
         <div class="decision-row reject">
           <span class="decision-tag">기각</span>
           <div>
-            <h3>실록 웹사이트 무단 크롤링 및 과도한 분기 트리(Scene Tree) 확장</h3>
-            <p>자동 요청 차단 및 저작권·운영 안정성 문제를 피하고, 1차 출시 지연을 유발하는 복잡한 분기 트리·카드별 세부 버프 효과는 초기 문서에서 명시적으로 제외</p>
+            <h3>실록 사이트 무단 크롤링 · 과도한 분기 트리(Scene Tree)</h3>
+            <p>차단·저작권 문제 회피 · 분기 트리·카드별 버프는 초기 문서에서 제외</p>
           </div>
         </div>
         <div class="decision-row adopt">
           <span class="decision-tag">채택</span>
           <div>
-            <h3>공공누리 제1유형 실록 원문 XML 적재 및 고종대 승정원일기 국역 대체</h3>
-            <p>공공데이터포털 실록 XML을 적재하고 음력-양력 변환 로직을 실록 일진과 대조해 <b>99.3% 일치율</b> 검증. 고종실록이 비어 있는 병인·신미양요 에피소드는 한국고전종합DB 승정원일기 국역본으로 대체하고 UI 출처 표기도 '승정원일기'로 정확히 분기</p>
+            <h3>공공누리 제1유형 실록 XML · 고종대는 승정원일기 국역 대체</h3>
+            <p>음력-양력 변환 일진 대조 <b>99.3% 일치</b> · 병인·신미양요는 한국고전종합DB 국역본, 출처 표기 분기</p>
           </div>
         </div>
         <div class="decision-row adopt">
           <span class="decision-tag">채택</span>
           <div>
-            <h3>실제 기록과 갈라지는 모든 요소에 3중 가상 표기 배지 적용</h3>
-            <p>분기 이후 사건에 <code>가상 시나리오</code>, 파생 보고서에 <code>가상 전개 · 실록에 없음</code>, 생성형 일러스트에 <code>AI 상상도 · 실제 기록 아님</code>을 상시 표시하며 사료 근거가 약한 카드는 단정 표현('침입') 대신 '침입 징후 보고'로 수위 조절</p>
+            <h3>실제 기록과 갈라지는 요소에 3중 가상 배지</h3>
+            <p><code>가상 시나리오</code> · <code>가상 전개 · 실록에 없음</code> · <code>AI 상상도 · 실제 기록 아님</code> · 근거 약하면 '침입 징후 보고'로 완화</p>
           </div>
         </div>
         <div class="decision-row adopt">
           <span class="decision-tag">채택</span>
           <div>
-            <h3>논리 모순이 발견된 엔딩 판정식을 폐기하고 '실록 경로 직접 비교'로 단순화</h3>
-            <p>초기 세계선 분류 산식 테스트 중 다른 선택을 내려도 대부분 동일 엔딩으로 수렴하는 모순을 발견해 과감히 걷어내고, 7대 국정 지표 중 0 도달 시 조기 종료 및 최종 결과에서 '실제 역사 경로 vs 내 세계선 분포'를 직접 대조하도록 개선</p>
+            <h3>모순된 엔딩 판정식 폐기 → 실록 경로 직접 비교</h3>
+            <p>선택과 무관하게 같은 엔딩 수렴 · 7대 지표 0 도달 시 조기 종료, 실제 경로와 분포 대조</p>
           </div>
         </div>
       </div>
@@ -121,31 +122,34 @@
 
     <section class="spec-card" aria-labelledby="s2">
       <div class="spec-header">
-        <span class="spec-step">02 · 화면 쇼케이스 및 사료 적재·검증 지표</span>
-        <span class="spec-context">FastAPI · React · PostgreSQL 구성</span>
+        <span class="spec-step">02 · 화면과 사료·검증 지표</span>
+        <span class="spec-context">FastAPI · React · PostgreSQL</span>
       </div>
-      <h2 id="s2">에피소드 5종과 1만 개 평행세계 분포 시각화</h2>
+      <h2 id="s2">에피소드 5종 · 1만 개 평행세계 분포</h2>
+      <ul>
+        <li>중대 분기점에서 정책 결정 10번 · 결정마다 평행세계 1만 개 시뮬레이션</li>
+      </ul>
 
       <div class="figs">
         <figure class="fig">
           <div class="frame"><img src="/assets/cases/historical-if/cover.jpg" alt="실록 평행세계 표지 화면: 광해군, 병자호란, 임진왜란, 계유정난, 병인·신미양요 5개 에피소드 선택 탭" loading="lazy"></div>
-          <figcaption><b>1. 시대별 5개 에피소드 진입</b>광해군 중립외교, 병자호란, 임진왜란, 계유정난, 병인·신미양요 지원</figcaption>
+          <figcaption><b>1. 5개 에피소드</b>광해군 중립외교·병자호란·임진왜란·계유정난·병인·신미양요</figcaption>
         </figure>
         <figure class="fig">
           <div class="frame"><img src="/assets/cases/historical-if/decision.jpg" alt="정책 결정 화면: AI 상상도 고지 삽화, 국정 지표 7개 막대, 선택지 4개와 직접 교지 입력창" loading="lazy"></div>
-          <figcaption><b>2. 근거 기반 정책 결정 화면</b>7대 국정 지표와 4개 선택지 및 자유 명령 입력, 삽화 내 'AI 상상도' 명시</figcaption>
+          <figcaption><b>2. 정책 결정</b>7대 지표·선택지 4개·자유 명령</figcaption>
         </figure>
         <figure class="fig">
           <div class="frame"><img src="/assets/cases/historical-if/result.jpg" alt="시뮬레이션 결과 화면: 1만 개 평행세계 점 분포와 실제 역사 경로 지표 비교" loading="lazy"></div>
-          <figcaption><b>3. 1만 개 평행세계 vs 실제 역사 대조</b>몬테카를로 시뮬레이션 분포 위에서 실제 역사의 귀결점과 내 선택의 결과를 비교</figcaption>
+          <figcaption><b>3. 1만 세계 vs 실제 역사</b>몬테카를로 분포와 실제 귀결점 비교</figcaption>
         </figure>
       </div>
 
       <ul>
-        <li><b>사료 데이터베이스 규모:</b> 광해군일기 5,913건, 인조실록(1627–1637) 6,815건, 승정원일기 고종대(1866–1871) 국역 29,781건 등 총 <b>42,509건</b> 구조화 적재</li>
-        <li><b>사료 인용 무결성 감사:</b> 에피소드별 시뮬레이션 가정에 연결된 총 <b>403개의 사료 인용 주장</b>을 검증 루프에 통과시켜 맥락 오매칭 <b>31건을 수정</b> 완료</li>
+        <li><b>사료 DB:</b> 광해군일기 5,913건 · 인조실록(1627–1637) 6,815건 · 승정원일기 고종대(1866–1871) 국역 29,781건 등 총 <b>42,509건</b></li>
+        <li><b>인용 감사:</b> <b>403개 인용 주장</b> 검증 → 오매칭 <b>31건 수정</b></li>
       </ul>
-      <p class="note">※ 구현 및 시연 환경 안내: 기획·사료 출처 설계·시뮬레이션 검증 규칙은 본인이 직접 수립했으며, 백엔드·프런트엔드 구현은 Claude Code 협업, 삽화 에셋은 생성형 이미지 도구를 활용했습니다(프라이빗 서버 시연 환경으로 구축되어 본 페이지에 핵심 화면 쇼케이스를 수록했습니다).</p>
+      <p class="note">※ 기획·출처 설계·검증 규칙은 본인 · 구현은 Claude Code, 삽화는 생성형 도구 · 프라이빗 서버라 화면만 수록</p>
     </section>
 
   </div>

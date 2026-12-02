@@ -49,8 +49,7 @@
           <span class="badge neutral">2026.09–10 · PRD 정의 및 웹 프로토타입</span>
         </div>
         <h1 class="page-title" id="case-title">법안 한 장</h1>
-        <p class="page-subtitle">공식 원문 근거가 확인되지 않으면 공유 카드 발행을 차단하는 입법 요약 서비스</p>
-        <p class="page-lede">뉴스 기사 URL을 입력하면 관련 법안의 제안 이유, 조문 전후 변화, 본회의 처리 과정을 국회·법제처 공식 자료 근거와 함께 3문장 요약 카드로 생성합니다. 정치적 민감도가 높은 도메인에서 AI의 주관적 찬반 판정을 배제하고 엄격한 발행 차단 게이트를 설계했습니다.</p>
+        <p class="page-subtitle">공식 원문 근거가 없으면 공유 카드 발행을 막는 입법 요약 서비스</p>
       </div>
       <div class="btns">
         <a class="btn secondary" href="/projects/walk/">다음 공공·검증 사례 →</a>
@@ -59,20 +58,20 @@
 
     <dl class="exec-summary" aria-label="사례 핵심 요약">
       <div>
-        <dt>핵심 문제</dt>
-        <dd>보도 기사는 법안 효과를 짧게 단정하지만 의안번호가 누락되거나 의원 원안과 위원회 대안이 혼용되어 시민이 원문을 확인하기 어려움</dd>
+        <dt>문제</dt>
+        <dd>기사는 효과를 단정 · 의안번호 누락, 원안·대안 혼용으로 원문 확인 어려움</dd>
       </div>
       <div>
-        <dt>설계 판단</dt>
-        <dd>찬반·진위 판정 비목표 명시, 공포 법률·국회 원문 우선 근거 연결, 핵심 4개 검증 조건 미통과 시 공유 카드 발행 차단</dd>
+        <dt>판단</dt>
+        <dd>찬반·진위 판정 비목표 · 공포 법률·국회 원문 우선 · 4개 조건 미통과 시 차단</dd>
       </div>
       <div>
-        <dt>담당 역할 · 기간</dt>
-        <dd>1인 개인 기획 프로젝트(2026.09–10) · PRD v0.1 수립, 출처 우선순위·발행 차단 규칙·성공 지표 설계 및 결과 검수</dd>
+        <dt>역할 · 기간</dt>
+        <dd>1인 기획(2026.09–10) · PRD v0.1, 출처 순위·차단 규칙·지표 설계, 검수</dd>
       </div>
       <div>
-        <dt>검증 성과</dt>
-        <dd>Next.js 기반 웹 프로토타입 구현 및 배포 · 정당 연상 색상을 배제한 중립 컬러 시스템과 4단계 검증 플로우 완성</dd>
+        <dt>결과</dt>
+        <dd>Next.js 웹 프로토타입 배포 · 중립 컬러 시스템 · 4단계 검증 플로우</dd>
       </div>
     </dl>
   </section>
@@ -81,39 +80,43 @@
 
     <section class="spec-card" aria-labelledby="s1">
       <div class="spec-header">
-        <span class="spec-step">01 · 비목표(Non-Goals) 정의와 발행 차단 조건</span>
-        <span class="spec-context">PRD v0.1 핵심 정책 설계</span>
+        <span class="spec-step">01 · 비목표와 발행 차단 조건</span>
+        <span class="spec-context">PRD v0.1 핵심 정책</span>
       </div>
-      <h2 id="s1">민감한 도메인일수록 '서비스가 절대 하지 않을 일'부터 명문화</h2>
-      <p>범용 생성형 AI에게 특정 법안의 개정·폐지 배경을 물었을 때 시점이 다른 원안과 대안을 섞어 설명하던 문제의식에서 출발했습니다. 기사 URL은 법안 식별을 위한 탐색 단서로만 사용하고, 사실 진술의 근거는 반드시 <b>공포 법률 → 국회 의안정보 원문 → 회의록</b> 순의 공식 문서에서만 가져오도록 제한했습니다.</p>
+      <h2 id="s1">민감 도메인일수록 '하지 않을 일'부터 명문화</h2>
+      <ul>
+        <li>기사 URL 입력 → 제안 이유·조문 전후 변화·본회의 처리 과정을 근거와 함께 3문장 카드로</li>
+        <li>계기: 범용 생성형 AI가 시점이 다른 원안·대안을 섞어 설명</li>
+        <li>기사 URL은 법안 식별 단서로만, 근거는 <b>공포 법률 → 국회 의안정보 원문 → 회의록</b>에서만</li>
+      </ul>
 
       <div class="decision-ledger">
         <div class="decision-row reject">
           <span class="decision-tag">기각</span>
           <div>
-            <h3>AI에 의한 기사 진위 판정, 찬반 평가, 발의 의원 점수화</h3>
-            <p>정치적 편향 논란을 낳는 가치 판단과 진영 분류를 PRD 상의 명시적 비목표(Non-Goal)로 배제</p>
+            <h3>AI의 기사 진위 판정·찬반 평가·의원 점수화</h3>
+            <p>편향 논란을 낳는 가치 판단·진영 분류를 PRD 비목표(Non-Goal)로 배제</p>
           </div>
         </div>
         <div class="decision-row adopt">
           <span class="decision-tag">채택</span>
           <div>
-            <h3>공유 활성화 전 필수 통과 게이트 4종 강제</h3>
-            <p>① 공식 문서 식별 연결, ② 요약 핵심 문장의 원문 인용 매핑, ③ 최신 조문 전후 비교 확보, ④ 공식 설명 부재 구간 고지의 4가지 조건 중 하나라도 미충족 시 공유 카드 생성 차단</p>
+            <h3>공유 전 필수 게이트 4종</h3>
+            <p>① 공식 문서 연결 ② 핵심 문장 원문 매핑 ③ 최신 조문 전후 비교 ④ 설명 부재 구간 고지 · 하나라도 미충족 시 차단</p>
           </div>
         </div>
         <div class="decision-row adopt">
           <span class="decision-tag">채택</span>
           <div>
-            <h3>위원회 대안을 특정 의원 1인에게 귀속하지 않는 입법 계보 표기</h3>
-            <p>여러 의원의 원안이 병합·수정되는 국회 처리 구조를 반영해 <code>의원 원안 → 위원회 대안 → 본회의 최종안 → 공포 법률</code> 계보를 분리 표시</p>
+            <h3>위원회 대안을 의원 1인에게 귀속하지 않음</h3>
+            <p><code>의원 원안 → 위원회 대안 → 본회의 최종안 → 공포 법률</code> 계보 분리 표시</p>
           </div>
         </div>
         <div class="decision-row reject">
           <span class="decision-tag">기각</span>
           <div>
-            <h3>단순 SNS 카드 공유 횟수를 핵심 성공 지표(KPI)로 설정</h3>
-            <p>자극적인 요약일수록 공유량은 늘지만 서비스 본질과 어긋나므로, <b>'카드 열람자 중 실제 국회·법제처 원문 근거 링크를 클릭한 비율(원문 클릭률)'</b>을 북극성 지표로 정의</p>
+            <h3>SNS 공유 횟수를 KPI로 설정</h3>
+            <p>자극적일수록 공유 증가 → 북극성 지표는 <b>'카드 열람자 중 국회·법제처 원문 링크 클릭 비율(원문 클릭률)'</b></p>
           </div>
         </div>
       </div>
@@ -121,24 +124,27 @@
 
     <section class="spec-card" aria-labelledby="s2">
       <div class="spec-header">
-        <span class="spec-step">02 · 결과물 화면과 예외 상태 UX</span>
-        <span class="spec-context">중립 청록 팔레트 및 단계별 확인 플로우</span>
+        <span class="spec-step">02 · 화면과 예외 상태</span>
+        <span class="spec-context">중립 청록 팔레트 · 단계별 확인</span>
       </div>
-      <h2 id="s2">30초 요약 3문장과 투명한 불확실성 안내</h2>
-      <p>특정 정당을 연상시키는 색상 조합을 피해 청록 계열을 주조색으로 채택하고, 적색은 데이터 오류·정정 상태에만 제한적으로 사용했습니다. 또한 기사 본문 파싱에 실패하거나 동명 법안 후보가 여럿일 때는 AI가 임의로 확정하지 않고 사용자에게 후보 선택을 요청하도록 예외 동선을 설계했습니다.</p>
+      <h2 id="s2">3문장 요약과 불확실성 안내</h2>
+      <ul>
+        <li>정당 연상 색 배제 → 청록 주조색, 적색은 오류·정정 상태에만</li>
+        <li>파싱 실패·동명 법안 복수 시 AI가 확정하지 않고 사용자에게 후보 선택 요청</li>
+      </ul>
 
       <div class="figs">
         <figure class="fig">
           <div class="frame"><img src="/assets/cases/billone/home.png" alt="법안 한 장 홈 화면: 기사 URL 입력창과 발의 이유·실제 변화·설명 부족 3문장 근거 카드 미리보기" loading="lazy"></div>
-          <figcaption><b>1. 홈 화면 및 근거 카드 구조</b>발의 이유 → 조문상 실제 변화 → 공식 설명에 없는 부분 순의 3문장 구조화 요약</figcaption>
+          <figcaption><b>1. 홈 화면과 근거 카드</b>발의 이유 → 조문상 실제 변화 → 공식 설명에 없는 부분</figcaption>
         </figure>
         <figure class="fig">
           <div class="frame"><img src="/assets/cases/billone/steps.png" alt="기사 붙여넣기, 법안 찾기, 문장 검증하기, 근거로 공유하기 4단계 프로세스" loading="lazy"></div>
-          <figcaption><b>2. 4단계 근거 확인 프로세스</b>기사 단서 추출부터 원문 대조 검증 통과 후 무로그인 공유 링크 발급까지의 흐름</figcaption>
+          <figcaption><b>2. 4단계 근거 확인</b>기사 단서 추출 → 원문 대조 검증 → 무로그인 공유 링크</figcaption>
         </figure>
       </div>
 
-      <p class="note">※ 구현 및 배포 안내: 기획·발행 차단 정책·컬러 및 지표 정의는 본인이 직접 수립했으며, Next.js 웹 애플리케이션 구현은 AI 코딩 도구와 협업해 완성했습니다. (<a href="https://161-33-198-112.sslip.io/" rel="noopener" style="color:var(--accent);text-decoration:underline">테스트 서버 배포본 확인 ↗</a>)</p>
+      <p class="note">※ 기획·차단 정책·컬러·지표는 직접 수립, Next.js 구현은 AI 코딩 도구 협업 (<a href="https://161-33-198-112.sslip.io/" rel="noopener" style="color:var(--accent);text-decoration:underline">테스트 서버 배포본 확인 ↗</a>)</p>
     </section>
 
   </div>

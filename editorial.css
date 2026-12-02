@@ -343,6 +343,19 @@ img {
   max-width: 64ch;
 }
 
+.hero-points {
+  margin-top: 18px;
+  padding-left: 20px;
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  max-width: 68ch;
+}
+
+.hero-points li + li {
+  margin-top: 4px;
+}
+
 .proof-strip {
   margin-top: 36px;
   padding-top: 24px;

@@ -50,8 +50,7 @@
           <span class="num-meta">2026.09–10 · 5인 팀</span>
         </div>
         <h1 class="page-title" id="case-title">탈 수 있을까? (양주 광역버스 만차예보)</h1>
-        <p class="page-subtitle">공공 API의 결측 슬롯이 '0석 만차'로 읽히는 데이터 왜곡을 차단한 착석 가능성 예보 서비스</p>
-        <p class="page-lede">양주에서 서울로 출근하는 광역버스 승객에게 '버스가 언제 오는가' 대신 '내 정류장에 도착할 때 앉아 갈 수 있는가'를 예보합니다. 5인 팀에서 공공 버스 데이터 수집기, 예보 API 응답 정책, 모바일 웹 조회 흐름 설계를 맡아 2026 양주시 미래인재 AI 공모전 최우수상(양주시장상)을 수상했습니다.</p>
+        <p class="page-subtitle">공공 API 결측 슬롯이 '0석 만차'로 읽히는 왜곡을 막은 착석 예보 서비스</p>
       </div>
       <div class="btns">
         <a class="btn secondary" href="/projects/ontong/">다음 수상작 보기 →</a>
@@ -60,20 +59,20 @@
 
     <dl class="exec-summary" aria-label="사례 핵심 요약">
       <div>
-        <dt>핵심 문제</dt>
-        <dd>현재 잔여석만으로는 중간 정류장 탑승 가능 여부를 알 수 없으며, 공공 API의 빈 좌석 슬롯이 기본값 <code>0</code>으로 유입돼 만석으로 오판됨</dd>
+        <dt>문제</dt>
+        <dd>현재 잔여석으론 중간 정류장 착석 판단 불가 · 빈 슬롯 기본값 <code>0</code>이 만석으로 오판</dd>
       </div>
       <div>
-        <dt>설계 판단</dt>
-        <dd>실측 <code>0석</code>·<code>정보 없음</code>·<code>빈 슬롯</code> 상태 분리, 수신 시각 기준 stale 배제, 표본 부족·검증 미통과 시 예측 보류(<code>null</code>) 반환</dd>
+        <dt>판단</dt>
+        <dd><code>실측 0석</code>·<code>정보 없음</code>·<code>빈 슬롯</code> 분리 · stale 배제 · 근거 부족 시 <code>null</code> 보류</dd>
       </div>
       <div>
-        <dt>담당 역할 · 기간</dt>
-        <dd>5인 팀 '타고가조' · GBIS 수집기, FastAPI 예보 API 및 데이터 검증 규격 설계, Azure 인프라 관리 · 2026.09.23–10.17</dd>
+        <dt>역할 · 기간</dt>
+        <dd>5인 팀 '타고가조' · GBIS 수집기·FastAPI 예보 API·검증 규격·Azure 인프라 · 2026.09.23–10.17</dd>
       </div>
       <div>
-        <dt>검증 성과</dt>
-        <dd>2026 양주시 미래인재 AI 공모전 최우수상(제2026-126호) · 노선 2개(G1300·1306) 출근 시간대 실데이터 응답 검증</dd>
+        <dt>결과</dt>
+        <dd>2026 양주시 미래인재 AI 공모전 최우수상(양주시장상, 제2026-126호) · 노선 2개(G1300·1306) 실데이터 검증</dd>
       </div>
     </dl>
   </section>
@@ -82,79 +81,84 @@
 
     <section class="spec-card" aria-labelledby="s1">
       <div class="spec-header">
-        <span class="spec-step">01 · 배경과 핵심 질문 전환</span>
+        <span class="spec-step">01 · 핵심 질문 전환</span>
         <span class="spec-context">시범 범위: 덕현초교 출발 G1300·1306 평일 05:45–09:00</span>
       </div>
-      <h2 id="s1">'버스가 언제 올까'에서 '내 정류장에 오면 탈 수 있을까'로</h2>
-      <p>양주 옥정지구에서 좌석이 먼저 소진되어 고읍·삼숭 정류장 승객이 탑승하지 못한다는 민원이 지속되었고, STCIS 평일 자료(2026.09.08–21)에서도 G1300 노선 덕현초교 06시대 혼잡도는 <b>97%(관측 10일 중 9일 혼잡)</b>에 달했습니다. 자체 시민 설문에서도 응답자의 <b>42.8%가 만차로 버스를 보내고 다음 차를 기다린 경험</b>이 있었습니다.</p>
-      <p>기존 교통 앱은 '현재 버스 위치의 잔여석'만 보여 주어 내 정류장 도착 시점의 착석 여부를 판단할 수 없었습니다. 팀은 핵심 질문을 <b>도착 시점 무좌석 위험도 + 근거가 된 과거 유사 운행 횟수 + 다음 버스와의 비교</b>로 재정의하고, 갱신 기준 역시 시간(15·10·5분 전)이 아닌 노선 진행도 중심의 <b>'3·2·1정거장 전'</b>으로 고도화했습니다.</p>
+      <h2 id="s1">'언제 오나' → '내 정류장에서 탈 수 있나'</h2>
+      <ul>
+        <li>옥정지구에서 좌석이 먼저 소진돼 고읍·삼숭 정류장 승객 미탑승 민원 지속</li>
+        <li>STCIS 평일(2026.09.08–21) G1300 덕현초교 06시대 혼잡도 <b>97%(10일 중 9일 혼잡)</b> · 자체 설문 <b>42.8%가 만차로 버스를 보낸 경험</b></li>
+        <li>기존 앱은 현재 위치 잔여석만 → <b>도착 시점 무좌석 위험도 + 유사 운행 횟수 + 다음 버스 비교</b>로 재정의</li>
+        <li>갱신 기준: 시간(15·10·5분 전) 대신 노선 진행도 기준 <b>'3·2·1정거장 전'</b></li>
+      </ul>
 
       <div class="figs single">
         <figure class="fig">
           <div class="frame"><img src="/assets/cases/yangju/yangju-asis-tobe.jpg" alt="AS-IS '버스는 언제 올까?'에서 TO-BE '내 정류장에 오면 탈 수 있을까?'로 문제를 전환한 발표 장표" loading="lazy"></div>
-          <figcaption><b>핵심 경험 전환 (팀 발표자료 p.4)</b>단순 도착 예정 시각·현재 잔여석 조회에서 도착 시점 만차 위험도와 유사 운행 근거 비교로 전환</figcaption>
+          <figcaption><b>핵심 경험 전환 (팀 발표자료 p.4)</b>도착 시각·현재 잔여석 → 도착 시점 만차 위험도·유사 운행 근거</figcaption>
         </figure>
       </div>
     </section>
 
     <section class="spec-card" aria-labelledby="s2">
       <div class="spec-header">
-        <span class="spec-step">02 · 실데이터 점검과 결정적 문제 발견</span>
+        <span class="spec-step">02 · 실데이터 점검</span>
         <span class="spec-context">GBIS 공공 API 응답 스키마 전수 검증</span>
       </div>
-      <h2 id="s2">빈 좌석 슬롯이 기본값 <code>0</code>으로 유입되어 '정보 없음'이 '만차'로 둔갑</h2>
-      <p>모델링이나 화면 연결에 앞서 공공 버스 도착정보 API의 원시 응답을 직접 수집해 정규화 점검을 수행했습니다. 초기 단일 스냅샷 점검(2026.10.03 덕정역 도착 API)에서 정규화 슬롯 56개 중 실제 유효 좌석 값은 단 <b>2행</b>뿐이었으며, 이후 공식 API 3회 연속 수집 검증에서도 전체 차량 슬롯 72행 중 유효 좌석 값은 <b>17행</b>에 불과했습니다.</p>
+      <h2 id="s2">빈 슬롯 기본값 <code>0</code> → '정보 없음'이 '만차'로 둔갑</h2>
       <ul>
-        <li>미운행 빈 슬롯, 좌석 공란, 음수(<code>-1</code> 등 미제공 코드)가 혼재하며 특히 <b>빈 슬롯의 기본값이 숫자 <code>0</code>으로 유입</b>됨</li>
-        <li>원시 값을 정제 없이 학습·집계에 투입할 경우, 센서 미제공이나 미출발 상태가 전부 <b>'잔여 0석(만석)'</b>으로 과대 계산되어 허위 만차 경고를 양산하는 구조적 결함 확인</li>
+        <li>모델링 전 원시 응답 직접 수집·정규화 점검</li>
+        <li>단일 스냅샷(2026.10.03 덕정역 도착 API): 슬롯 56개 중 유효 좌석 값 <b>2행</b> · 공식 API 3회 연속 수집: 72행 중 <b>17행</b></li>
+        <li>빈 슬롯·좌석 공란·음수(<code>-1</code> 등 미제공 코드) 혼재, <b>빈 슬롯 기본값이 숫자 <code>0</code></b></li>
+        <li>정제 없이 집계 시 미제공·미출발이 <b>'잔여 0석(만석)'</b>으로 계산돼 허위 만차 경고 양산</li>
       </ul>
     </section>
 
     <section class="spec-card" aria-labelledby="s3">
       <div class="spec-header">
-        <span class="spec-step">03 · 데이터·API 응답 정책 설계</span>
-        <span class="spec-context">로컬 예보 API v0.1.0 명세 및 팀 예측 보류 원칙 정합</span>
+        <span class="spec-step">03 · API 응답 정책</span>
+        <span class="spec-context">로컬 예보 API v0.1.0 명세 · 팀 예측 보류 원칙 정합</span>
       </div>
-      <h2 id="s3">근거가 부족한 구간에서는 숫자 대신 보류 사유를 반환</h2>
+      <h2 id="s3">근거 부족 시 숫자 대신 보류 사유</h2>
       <div class="principle-callout">
-        실제 차량이 보고한 <code>0</code>만 만석으로 인정하고, 표본이나 정합성이 부족할 때는 억지 확률 대신 <code>null</code>과 사유를 응답한다.
-        <span>백엔드 API의 결측 분리 원칙과 팀 AI 파이프라인의 '검증 미통과 시 예측 보류' 게이트를 단일 철학으로 정렬</span>
+        차량이 보고한 <code>0</code>만 만석 · 근거 부족 시 <code>null</code>과 사유 반환
+        <span>API 결측 분리 원칙과 팀 AI 파이프라인의 '검증 미통과 시 예측 보류'를 하나로 정렬</span>
       </div>
 
       <div class="decision-ledger">
         <div class="decision-row reject">
           <span class="decision-tag">기각</span>
           <div>
-            <h3>공공 API 기본값 <code>0</code>을 그대로 잔여 좌석 수로 적재</h3>
-            <p>빈 슬롯·미제공 상태와 실제 만차 관측이 뒤섞여 만차 확률이 인위적으로 치솟는 왜곡 발생</p>
+            <h3>API 기본값 <code>0</code>을 잔여 좌석으로 적재</h3>
+            <p>빈 슬롯·미제공과 실제 만차가 섞여 만차 확률 왜곡</p>
           </div>
         </div>
         <div class="decision-row adopt">
           <span class="decision-tag">채택</span>
           <div>
-            <h3><code>실측 0석</code> · <code>정보 없음</code> · <code>빈 슬롯</code> 3단계 상태 분리</h3>
-            <p>실제 운행 차량이 보고한 <code>0</code>만 만석으로 처리하고, <code>-1</code>·공란·음수는 결측 상태로 분리하며 빈 슬롯은 예보 후보에서 제외</p>
+            <h3><code>실측 0석</code> · <code>정보 없음</code> · <code>빈 슬롯</code> 3단계 분리</h3>
+            <p>운행 차량의 <code>0</code>만 만석 · <code>-1</code>·공란·음수는 결측 · 빈 슬롯은 예보 후보 제외</p>
           </div>
         </div>
         <div class="decision-row reject">
           <span class="decision-tag">기각</span>
           <div>
-            <h3>사용자 조회 시각마다 잔여 도착 예정 시간을 다시 합산</h3>
-            <p>과거에 수신된 정체 관측값이 재조회할 때마다 최신 예측처럼 뒤로 밀리는 착시 발생</p>
+            <h3>조회 시각마다 도착 예정 시간 재합산</h3>
+            <p>과거 정체 관측이 재조회 때마다 최신 예측처럼 밀리는 착시</p>
           </div>
         </div>
         <div class="decision-row adopt">
           <span class="decision-tag">채택</span>
           <div>
-            <h3>데이터 수신 시각 고정 및 Stale 관측치 자동 배제</h3>
-            <p>도착 예정 시각은 최초 수신 시각 기준으로 고정하고, 갱신 주기를 넘긴 오래된 관측은 <code>stale</code>로 분류해 계산에서 제외</p>
+            <h3>수신 시각 고정 · Stale 관측 배제</h3>
+            <p>도착 예정 시각은 최초 수신 기준 고정 · 갱신 주기 초과 관측은 <code>stale</code>로 제외</p>
           </div>
         </div>
         <div class="decision-row adopt">
           <span class="decision-tag">채택</span>
           <div>
-            <h3>표본 하한선 설정 및 동일 운행 식별 강화</h3>
-            <p>운영 API 명세에서는 유사 운행 표본이 충분할 때(20건 이상)만 단독 확률을 산출하고 미달 시 <code>null</code>로 응답하도록 기준을 수립했으며, 보조 정류장(덕정역) 데이터는 차량번호뿐 아니라 운행 회차·방향까지 일치할 때만 결합</p>
+            <h3>표본 하한선 · 동일 운행 식별 강화</h3>
+            <p>운영 API 명세: 유사 운행 20건 이상만 확률 산출(미달 시 <code>null</code>) · 보조 정류장(덕정역)은 차량번호·회차·방향 일치 시만 결합</p>
           </div>
         </div>
       </div>
@@ -162,28 +166,31 @@
 
     <section class="spec-card" aria-labelledby="s4">
       <div class="spec-header">
-        <span class="spec-step">04 · 최종 결과물과 검증 아키텍처</span>
+        <span class="spec-step">04 · 결과물과 검증 구조</span>
         <span class="spec-context">2026 양주시 미래인재 AI 공모전 최우수상</span>
       </div>
-      <h2 id="s4">확률 수치와 근거 관측 횟수를 함께 제시하는 예보 경험</h2>
-      <p>최종 서비스 프로토타입은 출근 승객이 출발지와 목적지를 고르면 도착 예정 버스별로 무좌석 위험도와 근거 사례 수를 한눈에 비교해 '이번 차를 탈지, 10분 뒤 여유 있는 다음 차를 탈지' 결정하도록 돕습니다. 백엔드와 AI 하네스 구조에서도 보정·최신성·근거·일관성 4단계 검증을 통과하지 못하면 무리하게 수치를 노출하지 않고 <b>예측 보류</b>로 전환합니다.</p>
+      <h2 id="s4">확률과 근거 횟수를 함께 보여 주는 예보</h2>
+      <ul>
+        <li>버스별 무좌석 위험도·근거 사례 수 비교 → '이번 차 vs 10분 뒤 다음 차' 결정</li>
+        <li>보정·최신성·근거·일관성 4단계 검증 미통과 시 수치 대신 <b>예측 보류</b></li>
+      </ul>
 
       <div class="figs">
         <figure class="fig">
           <div class="frame"><img src="/assets/cases/yangju/yangju-home.jpg" alt="탈 수 있을까 모바일 웹 홈 화면: 출발지·목적지 입력" loading="lazy"></div>
-          <figcaption><b>1. 경로 조회 진입 화면</b>출근길 모바일 환경에서 출발 정류장과 목적지를 즉시 입력하는 첫 화면 (발표자료 p.1)</figcaption>
+          <figcaption><b>1. 경로 조회 화면</b>출발 정류장·목적지 즉시 입력 (발표자료 p.1)</figcaption>
         </figure>
         <figure class="fig">
           <div class="frame"><img src="/assets/cases/yangju/yangju-forecast.jpg" alt="버스별 착석 예보 비교 카드 화면: G1300과 1306 비교" loading="lazy"></div>
-          <figcaption><b>2. 버스별 위험도·근거 동시 표기</b>시연용 프로토타입 화면에서는 초기 누적 사례('13회 중 0회')를 확률 옆에 투명하게 병기해 표본 규모를 함께 전달 (발표자료 p.9)</figcaption>
+          <figcaption><b>2. 버스별 위험도·근거 병기</b>시연 프로토타입은 초기 사례('13회 중 0회')를 확률 옆에 표기 (발표자료 p.9)</figcaption>
         </figure>
         <figure class="fig">
           <div class="frame"><img src="/assets/cases/yangju/yangju-arch.jpg" alt="하네스 기반 AI 예보 검증 및 예측 보류 아키텍처" loading="lazy"></div>
-          <figcaption><b>3. 4단계 검증 및 예측 보류 구조</b>보정·최신성·근거·일관성 검증 미통과 시 카드 노출 대신 예측 보류 처리 (팀 공동 설계, p.12)</figcaption>
+          <figcaption><b>3. 4단계 검증·예측 보류</b>검증 미통과 시 카드 대신 예측 보류 (팀 공동 설계, p.12)</figcaption>
         </figure>
       </div>
 
-      <p class="note">※ 역할 및 산출물 구분: 본인은 Azure 서버 인프라 생성·관리, GBIS 좌석 수집기 및 FastAPI 예보 API v0.1.0(10개 엔드포인트) 프로토타입과 데이터 결측 분리 검증 규격을 수립했습니다(코드·테스트 구현 시 AI 코딩 도구 협업, 응답 정책 정의 및 실데이터 검수 직접 수행). 발표 시연 UI의 소표본 병기('13회 중 0회')와 별개로, 본인이 작성한 운영 API 검증 명세에서는 통계적 안정성을 위해 최소 표본 기준을 20건 이상(미달 시 <code>null</code> 반환)으로 한 단계 엄격히 정의했습니다.</p>
+      <p class="note">※ 본인: Azure 인프라, GBIS 좌석 수집기, FastAPI 예보 API v0.1.0(10개 엔드포인트), 결측 분리 규격 · 코드·테스트는 AI 코딩 도구 협업, 응답 정책·실데이터 검수는 직접<br>※ 시연 UI의 '13회 중 0회'와 별개로 운영 API 명세는 최소 표본 20건 이상(미달 시 <code>null</code>)</p>
     </section>
 
   </div>

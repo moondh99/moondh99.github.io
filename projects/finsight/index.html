@@ -49,8 +49,7 @@
           <span class="badge neutral">2025 한이음 5인 팀장·PM → 2026 단독 재구축</span>
         </div>
         <h1 class="page-title" id="case-title">Finsight</h1>
-        <p class="page-subtitle">증권사 리포트 평균 목표가의 중복 편향을 바로잡고 환각을 차단한 리포트 분석 서비스</p>
-        <p class="page-lede">여러 곳에 흩어진 증권사 종목 리포트 PDF를 매일 수집해 투자의견과 목표가 흐름을 한눈에 비교하는 서비스입니다. 2025년 한이음 드림업 5인 팀에서 팀장·PM과 기본 크롤러를 맡았고, 2026년 단독 재구축을 통해 컨센서스 산식과 파서·검증 파이프라인, 진입 퍼널을 전면 재설계했습니다.</p>
+        <p class="page-subtitle">목표가 평균의 중복 편향을 바로잡고 환각을 차단한 리포트 분석 서비스</p>
       </div>
       <div class="btns">
         <a class="btn secondary" href="/projects/kohyoung/">다음 금융·분석 사례 →</a>
@@ -59,20 +58,20 @@
 
     <dl class="exec-summary" aria-label="사례 핵심 요약">
       <div>
-        <dt>핵심 문제</dt>
-        <dd>리포트 건수 기반 단순 평균은 다발행 증권사의 과거 목표가를 중복 반영하며, 짧은 추출 실패 문서에서 LLM이 수치를 지어내는 환각 발생</dd>
+        <dt>문제</dt>
+        <dd>건수 평균은 다발행 증권사 중복 반영 · 짧은 문서에서 LLM 수치 환각</dd>
       </div>
       <div>
-        <dt>설계 판단</dt>
-        <dd>증권사별 최신 목표가 1건만 평균에 반영, 150자 미만 문서 검토 대기 격리, 실수집분 벤치마크 기반 파서 선정 및 무로그인 개방</dd>
+        <dt>판단</dt>
+        <dd>증권사별 최신 목표가 1건 평균 · 150자 미만 격리 · 실측 파서 선정</dd>
       </div>
       <div>
-        <dt>담당 역할 · 기간</dt>
-        <dd>2025.04–10 한이음 5인 팀장·PM·기본 크롤러 · 2026.07–10 단독 아키텍처·정책 재설계(구현 시 AI 협업)</dd>
+        <dt>역할 · 기간</dt>
+        <dd>2025.04–10 한이음 드림업 5인 팀장·PM·크롤러 · 2026.07–10 단독 재설계</dd>
       </div>
       <div>
-        <dt>검증 성과</dt>
-        <dd>증권사 20곳 대상 리포트 2,536건·종목 591개 수집 및 파싱 · MD5 사전 중복 제거로 재수집분 55% 연산 절감</dd>
+        <dt>결과</dt>
+        <dd>증권사 20곳·리포트 2,536건·종목 591개 · MD5로 재수집분 55% 절감</dd>
       </div>
     </dl>
   </section>
@@ -81,46 +80,50 @@
 
     <section class="spec-card" aria-labelledby="s1">
       <div class="spec-header">
-        <span class="spec-step">01 · 재구축 배경과 실측 기반 기술·정책 결정</span>
-        <span class="spec-context">2025 목업 한계 극복 → 2026 실데이터 정합성 확보</span>
+        <span class="spec-step">01 · 재구축과 실측 기반 결정</span>
+        <span class="spec-context">2025 목업 → 2026 실데이터 정합성</span>
       </div>
-      <h2 id="s1">샘플 벤치마크가 아닌 '실제 수집 문서' 실측으로 파서와 계산 규칙 결정</h2>
-      <p>2025년 팀 프로젝트 산출물은 시연 목업 비중이 높았고, 컨테이너 7개로 구성된 Airflow 환경이 로컬 운영에 과중했습니다. 2026년 서비스를 처음부터 다시 구축하면서 라이선스 리스크, 로컬 장비 효율, LLM 환각 실측 데이터를 기준으로 수집·적재·노출 정책을 재정의했습니다.</p>
+      <h2 id="s1">샘플이 아닌 실수집 문서로 파서·규칙 결정</h2>
+      <ul>
+        <li>서비스: 증권사 리포트 PDF 매일 수집 → 투자의견·목표가 흐름 비교</li>
+        <li>2025 팀 산출물은 목업 비중 높고, Airflow 컨테이너 7개로 로컬 운영 과중</li>
+        <li>2026 재구축 기준: 라이선스 · 로컬 장비 효율 · LLM 환각 실측</li>
+      </ul>
 
       <div class="decision-ledger">
         <div class="decision-row adopt">
           <span class="decision-tag">채택</span>
           <div>
-            <h3>리포트 단위 평균에서 '증권사별 최신값 1건' 평균으로 컨센서스 기준 전환</h3>
-            <p>동일 증권사가 짧은 기간에 여러 번 낸 리포트와 목표가 없는 산업 리포트를 배제하고, 증권사당 가장 최근 목표가 1개만 반영(예: 삼성전자 평균 목표가가 29건 단순 평균 453,793원에서 15개 증권사 최신값 기준 487,333원으로 교정)</p>
+            <h3>컨센서스를 '증권사별 최신값 1건' 평균으로 전환</h3>
+            <p>중복·산업 리포트 배제 · 삼성전자 29건 평균 453,793원 → 15개 증권사 기준 487,333원</p>
           </div>
         </div>
         <div class="decision-row adopt">
           <span class="decision-tag">채택</span>
           <div>
-            <h3>추출 본문 150자 미만 문서는 자동 적재 대신 '검토 대기'로 격리</h3>
-            <p>이미지성 표만 있어 68자만 추출된 PDF에서 LLM이 목표가와 의견을 허위로 채워 넣은 환각 사례를 실측 확인한 뒤 최소 글자 수 게이트 도입</p>
+            <h3>본문 150자 미만 문서는 '검토 대기'로 격리</h3>
+            <p>68자만 추출된 PDF에서 LLM이 목표가·의견을 지어낸 사례 실측 후 도입</p>
           </div>
         </div>
         <div class="decision-row adopt">
           <span class="decision-tag">채택</span>
           <div>
-            <h3>증권사명·종목코드는 LLM 추론 대신 폴더 경로·머리글 정규식으로 추출</h3>
-            <p>초기 테스트에서 LLM이 증권사명 5건 중 2건만 정확히 식별한 한계를 확인하고 결정적 규칙 매칭으로 교체</p>
+            <h3>증권사명·종목코드는 경로·머리글 정규식으로 추출</h3>
+            <p>LLM 증권사명 식별 5건 중 2건만 정확 → 결정적 규칙으로 교체</p>
           </div>
         </div>
         <div class="decision-row reject">
           <span class="decision-tag">기각</span>
           <div>
-            <h3>PyMuPDF·Marker/Surya 파서 및 <code>pdf-inspector</code> 전환 시도</h3>
-            <p>AGPL 및 상업적 제한 라이선스 도구를 배제하고 <code>docling</code>을 채택. 이후 샘플에서 11배 빨랐던 <code>pdf-inspector</code>를 검토했으나 실제 수집분 322건 실측에서는 1.1배에 그쳐 <code>docling</code> 유지</p>
+            <h3>PyMuPDF·Marker/Surya 및 <code>pdf-inspector</code> 전환</h3>
+            <p>AGPL·상업 제한 배제로 <code>docling</code> 채택 · <code>pdf-inspector</code>는 샘플 11배, 실수집 322건 1.1배라 유지</p>
           </div>
         </div>
         <div class="decision-row adopt">
           <span class="decision-tag">채택</span>
           <div>
-            <h3>Airflow 다중 컨테이너 제거 및 무로그인 즉시 탐색 퍼널 적용</h3>
-            <p>일 1회 배치 특성에 맞춰 <code>launchd</code> 단일 일일 ETL 스크립트로 경량화하고, 화면을 9개에서 7개로 압축하며 회원가입 장벽을 없애 첫 진입 즉시 종목 데이터를 확인하도록 전환</p>
+            <h3>Airflow 제거 · 무로그인 즉시 탐색</h3>
+            <p><code>launchd</code> 단일 일일 ETL · 화면 9개 → 7개 · 회원가입 없이 바로 종목 확인</p>
           </div>
         </div>
       </div>
@@ -128,28 +131,30 @@
 
     <section class="spec-card" aria-labelledby="s2">
       <div class="spec-header">
-        <span class="spec-step">02 · 결과물 화면과 운영 지표</span>
-        <span class="spec-context">2026.07.03–10.13 누적 수집·파싱 데이터 기준</span>
+        <span class="spec-step">02 · 화면과 운영 지표</span>
+        <span class="spec-context">2026.07.03–10.13 누적 기준</span>
       </div>
-      <h2 id="s2">기준 건수 병기와 단계적 데이터 정제</h2>
-      <p>화면 설계 원칙으로 <b>'프런트엔드는 서버가 확정해 내려준 값만 그리며, 결측은 빈칸으로 두고 비교 기준 건수를 반드시 함께 표시한다'</b>는 규칙을 적용했습니다.</p>
+      <h2 id="s2">기준 건수 병기와 단계적 정제</h2>
+      <ul>
+        <li>원칙: <b>서버 확정 값만 표시 · 결측은 빈칸 · 비교 기준 건수 함께 표시</b></li>
+      </ul>
 
       <div class="figs">
         <figure class="fig">
           <div class="frame"><img src="/assets/cases/finsight-2026-reports.png" alt="Finsight 2026 재구축 대시보드: 시장 지표, 목표가 변화, 목표가 대비 현재가, 의견·목표가 변경, 신규 수집 종목" loading="lazy"></div>
-          <figcaption><b>1. 2026 재구축 리포트 대시보드 (초기 모니터링 캡처)</b>최근 7일 대 이전 7일 목표가 변동 폭과 기준 건수(<code>3건→1건</code> 등)를 함께 노출. 이 초기 운영 화면을 점검하며 단순 30일 리포트 평균 표기와 단건 급변치 문제를 발견해 '증권사별 최신값 1건' 정합성 기준으로 고도화</figcaption>
+          <figcaption><b>1. 2026 재구축 대시보드 (초기 캡처)</b>7일 대비 변동·기준 건수(<code>3건→1건</code>) 병기 · 30일 평균·단건 급변 문제 발견 후 최신값 기준으로 개선</figcaption>
         </figure>
         <figure class="fig">
           <div class="frame"><img src="/assets/cases/finsight-consensus-prototype.png" alt="2025 한이음 팀 프로젝트 당시 HTML 프로토타입 화면" loading="lazy"></div>
-          <figcaption><b>2. 2025 한이음 팀 프로토타입 (비교용)</b>팀장·PM 수행 당시 가상 데이터로 검증했던 초기 컨센서스 요약 테이블</figcaption>
+          <figcaption><b>2. 2025 한이음 팀 프로토타입 (비교용)</b>가상 데이터 기반 초기 컨센서스 테이블</figcaption>
         </figure>
       </div>
 
       <ul>
-        <li><b>수집 규모:</b> 국내 주요 증권사 20곳 대상 일일 자동 수집으로 누적 리포트 <b>2,536건</b>, 커버 종목 <b>591개</b> 적재</li>
-        <li><b>파이프라인 효율화:</b> 무거운 PDF 레이아웃 파싱 전 단계에 MD5 해시 중복 검사를 배치해 재다운로드 문서의 <b>55%를 사전 차단</b></li>
+        <li><b>수집 규모:</b> 증권사 20곳 일일 자동 수집 · 리포트 <b>2,536건</b> · 종목 <b>591개</b></li>
+        <li><b>효율화:</b> PDF 파싱 전 MD5 중복 검사로 재다운로드 문서 <b>55% 사전 차단</b></li>
       </ul>
-      <p class="note">※ 2025 팀 프로젝트에서는 PM·일정 조율·기본 크롤러를 직접 작성했으며, 2026 단독 재구축에서는 데이터 기준·파서 검증·화면 축소 의사결정을 직접 수행하고 구현 코드는 AI 코딩 도구와 협업했습니다.</p>
+      <p class="note">※ 2025 팀: PM·일정 조율·기본 크롤러 직접 작성 · 2026 단독: 데이터 기준·파서 검증·화면 축소 결정 직접 수행, 구현 코드는 AI 코딩 도구 협업</p>
     </section>
 
   </div>

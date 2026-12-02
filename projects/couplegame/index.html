@@ -49,8 +49,7 @@
           <span class="badge neutral">2026.09–10 · 게임 43종 · 자동 테스트 165개</span>
         </div>
         <h1 class="page-title" id="case-title">둘이잠깐</h1>
-        <p class="page-subtitle">개별 게임 확장 전에 '한 화면 2인 사용 예외 정책'부터 표준화한 오프라인 모바일 웹앱</p>
-        <p class="page-lede">카페나 대기 줄처럼 짧게 비는 시간에 앱 설치나 회원가입 없이 스마트폰 한 대로 두 사람이 즉시 즐길 수 있는 미니게임 플랫폼입니다. 콘텐츠 수를 늘리기에 앞서 공통 상태·예외 규칙을 먼저 설계하고, 콘텐츠 증가에 따라 발생한 탐색 병목과 재방문 동기를 단계적으로 해결했습니다.</p>
+        <p class="page-subtitle">게임 확장 전 '한 화면 2인 예외 정책'부터 표준화한 오프라인 웹앱</p>
       </div>
       <div class="btns">
         <a class="btn" href="https://dool-jamkkan.mdh0204.chatgpt.site" rel="noopener">둘이잠깐 라이브 체험 ↗</a>
@@ -60,20 +59,20 @@
 
     <dl class="exec-summary" aria-label="사례 핵심 요약">
       <div>
-        <dt>핵심 문제</dt>
-        <dd>기기 1대를 2명이 함께 조작하면 동시 터치 충돌, 상대방 선택 노출, 중간 이탈, 센서 권한 거절, 결과 중복 저장 오류 발생</dd>
+        <dt>문제</dt>
+        <dd>폰 1대·2인 조작 시 동시 터치·선택 노출·이탈·중복 저장</dd>
       </div>
       <div>
-        <dt>설계 판단</dt>
-        <dd>6종 공통 예외 정책 선행 정의 및 게임 유형별 재개 규칙 분리 → 39종 돌파 후 탐색 필터·상황별 추천·무음 모드 필터링 도입</dd>
+        <dt>판단</dt>
+        <dd>공통 예외 정책 6종 선행 → 39종 이후 필터·무음 모드 추천</dd>
       </div>
       <div>
-        <dt>담당 역할 · 기간</dt>
-        <dd>1인 개인 프로젝트(2026.09.05–10.09) · 제품 정책·단계별 완료 조건(DoD)·게임 규칙 재설계 및 품질 검수 총괄</dd>
+        <dt>역할 · 기간</dt>
+        <dd>1인 개인 · 정책·DoD·규칙 설계·검수 · 2026.09.05–10.09</dd>
       </div>
       <div>
-        <dt>검증 성과</dt>
-        <dd>협동·대결·대화·복불복 43종 게임 및 룰렛 배포(v24) · 320px 소형 화면·200% 확대 대응 및 자동 테스트 165개 통과</dd>
+        <dt>결과</dt>
+        <dd>43종 게임·룰렛 배포(v24) · 320px·200% 확대 대응 · 자동 테스트 165개 통과</dd>
       </div>
     </dl>
   </section>
@@ -82,46 +81,49 @@
 
     <section class="spec-card" aria-labelledby="s1">
       <div class="spec-header">
-        <span class="spec-step">01 · 공통 예외 정책 선행 설계와 제품 이터레이션</span>
-        <span class="spec-context">진입 장벽 제거(무설치·무계정) → 예외 표준화 → 탐색·리텐션 개선</span>
+        <span class="spec-step">01 · 공통 예외 정책과 이터레이션</span>
+        <span class="spec-context">무설치·무계정 → 예외 표준화 → 탐색·리텐션</span>
       </div>
-      <h2 id="s1">콘텐츠가 40종으로 늘어나도 흔들리지 않는 플랫폼 공통 규칙 수립</h2>
-      <p>각자 앱을 깔고 방 코드를 입력하는 진입 마찰을 없애기 위해 '스마트폰 한 대 공유'를 택하자, 기획의 핵심 과제가 <b>물리적 한 화면 공유에서 오는 예외 처리</b>로 이동했습니다. 이후 게임 수가 30종, 39종으로 늘어남에 따라 새롭게 나타난 사용자 병목을 데이터·상태 구조로 해결했습니다.</p>
+      <h2 id="s1">40종으로 늘어도 흔들리지 않는 공통 규칙</h2>
+      <ul>
+        <li>설치·방 코드 없애려 '폰 한 대 공유' 선택 → 과제는 <b>한 화면 예외 처리</b></li>
+        <li>30종·39종으로 늘며 생긴 병목은 데이터·상태 구조로 해결</li>
+      </ul>
 
       <div class="decision-ledger">
         <div class="decision-row reject">
           <span class="decision-tag">기각</span>
           <div>
-            <h3>개별 게임을 만들 때마다 일시정지·저장 예외를 각각 예외 처리</h3>
-            <p>콘텐츠가 추가될수록 중단 후 재개 오류와 결과 2중 기록 버그가 기하급수적으로 증가</p>
+            <h3>게임마다 일시정지·저장 예외를 개별 처리</h3>
+            <p>콘텐츠가 늘수록 재개 오류·결과 2중 기록 버그 급증</p>
           </div>
         </div>
         <div class="decision-row adopt">
           <span class="decision-tag">채택</span>
           <div>
-            <h3>6종 플랫폼 공통 예외 정책 수립 후 전 게임 일괄 적용</h3>
-            <p>① 일시정지 표준화, ② 턴제 비밀 선택 가림막, ③ 입력 순간 판정 고정, ④ 판당 기록 1회 저장 보장, ⑤ 마이크·센서 권한 거절 시 터치 조작 자동 대체, ⑥ 진행 중 서비스워커 업데이트 보류를 공통 레이어로 고정하고 게임별로는 재개 방식(상태 보존 vs 재측정 vs 체크포인트)만 분기</p>
+            <h3>공통 예외 정책 6종을 전 게임에 일괄 적용</h3>
+            <p>① 일시정지 ② 비밀 선택 가림막 ③ 입력 순간 판정 고정 ④ 판당 1회 저장 ⑤ 권한 거절 시 터치 대체 ⑥ 서비스워커 업데이트 보류 · 게임별 재개 방식(상태 보존/재측정/체크포인트)만 분기</p>
           </div>
         </div>
         <div class="decision-row adopt">
           <span class="decision-tag">채택</span>
           <div>
-            <h3>2인 공정성을 위한 게임 규칙 자체의 재설계 (사다리 타기 사례)</h3>
-            <p>2명이 출발점을 1개씩만 고르면 둘 다 당첨되거나 둘 다 빗나갈 수 있는 구조적 허점을 해결하기 위해, 4개 줄에서 2개씩 번갈아 선택해 <b>반드시 당첨자 1명이 결정되도록</b> 룰 재설계</p>
+            <h3>2인 공정성을 위한 규칙 재설계 (사다리 타기)</h3>
+            <p>1개씩 고르면 둘 다 당첨/꽝 가능 → 4줄 중 2개씩 선택해 <b>당첨자 1명 보장</b></p>
           </div>
         </div>
         <div class="decision-row adopt">
           <span class="decision-tag">채택</span>
           <div>
-            <h3>39종 이후 '탐색 병목' 해소 및 상황 맥락(무음 모드) 추천 연동</h3>
-            <p>신규 게임 무작정 추가를 멈추고 6개 장르 필터·최근 플레이 목록·날짜별 기록 타임라인을 도입. 특히 조용한 카페 환경을 위한 <b>'무음 모드' 활성화 시 소리·큰 동작·카메라가 필요한 4종을 추천에서 자동 배제</b></p>
+            <h3>39종 이후 탐색 병목 해소 · 무음 모드 추천</h3>
+            <p>6개 장르 필터·최근 플레이·기록 도입 · <b>무음 모드 시 소리·동작·카메라 필요 4종 제외</b></p>
           </div>
         </div>
         <div class="decision-row reject">
           <span class="decision-tag">기각</span>
           <div>
-            <h3>회원가입, 서버 동기화 및 외부 행동 분석 트래커 삽입</h3>
-            <p>지하철·음영 지역 오프라인 즉시 실행과 커플 플레이 기록의 기기 내 프라이버시 보장을 위해 로컬 저장소(PWA) 원칙 고수</p>
+            <h3>회원가입·서버 동기화·외부 분석 트래커</h3>
+            <p>오프라인 실행·프라이버시 위해 로컬 저장(PWA) 유지</p>
           </div>
         </div>
       </div>
@@ -129,30 +131,30 @@
 
     <section class="spec-card" aria-labelledby="s2">
       <div class="spec-header">
-        <span class="spec-step">02 · 서비스 화면과 검증 기준 관리</span>
-        <span class="spec-context">배포 버전 v24 · 접근성 및 단계별 검수 기록</span>
+        <span class="spec-step">02 · 화면과 검증 기준</span>
+        <span class="spec-context">v24 · 접근성·단계별 검수</span>
       </div>
-      <h2 id="s2">뒤로 가기로 흐름이 깨지지 않는 단일 화면 상태 전환과 접근성 검증</h2>
+      <h2 id="s2">뒤로 가기에 깨지지 않는 단일 화면 전환 · 접근성 검증</h2>
 
       <div class="figs">
         <figure class="fig">
           <div class="frame"><img src="/assets/cases/couplegame/app-01-home.jpg" width="780" height="1688" loading="lazy" alt="둘이잠깐 홈 화면: 무음 스위치, 오프라인 플레이 준비 상태, 추천 및 신규 게임"></div>
-          <figcaption><b>1. 홈 화면 (맥락 제어)</b>상단 무음 스위치와 오프라인 준비 완료 상태 표시 및 빠른 진입 카드</figcaption>
+          <figcaption><b>1. 홈 (맥락 제어)</b>무음 스위치·오프라인 준비 상태·빠른 진입</figcaption>
         </figure>
         <figure class="fig">
           <div class="frame"><img src="/assets/cases/couplegame/app-02-library.jpg" width="780" height="1688" loading="lazy" alt="게임 모아보기 화면: 장르별 필터 6개와 최근 함께한 게임 목록"></div>
-          <figcaption><b>2. 탐색 병목을 줄인 라이브러리</b>협동 20·대결 14·대화 5·복불복 4종을 필터 6개와 최근 기록으로 빠른 탐색 지원</figcaption>
+          <figcaption><b>2. 라이브러리</b>협동 20·대결 14·대화 5·복불복 4종 · 필터 6개</figcaption>
         </figure>
         <figure class="fig">
           <div class="frame"><img src="/assets/cases/couplegame/app-04-ladder-reveal.jpg" width="780" height="1688" loading="lazy" alt="사다리 타기 결과 화면: 나·나·너·너 출발점 4개와 단일 당첨 결과 공개"></div>
-          <figcaption><b>3. 재설계된 2인 사다리 타기</b>4줄 중 2개씩 교차 선택하여 단일 당첨자를 보장하는 결과 공개 화면</figcaption>
+          <figcaption><b>3. 재설계된 2인 사다리</b>4줄 중 2개씩 교차 선택 · 단일 당첨자</figcaption>
         </figure>
       </div>
 
-      <p>구현 코드는 AI 코딩 에이전트(Claude Code, Codex CLI)를 오케스트레이션하여 작성하되, 각 마일스톤마다 <b>사전 완료 기준(Definition of Done) 문서</b>를 먼저 정의하고 직접 검수했습니다.</p>
       <ul>
-        <li><b>접근성·레이아웃 검증:</b> 초소형 <code>320px</code> 뷰포트 및 브라우저 글자 크기 <code>200%</code> 확대 조건에서 가로 스크롤 넘침 0건 확인</li>
-        <li><b>검증 수준 분리 기록:</b> 자동화 테스트 165개 통과 및 브라우저·시뮬레이터 상태 검증을 완료하고, 멀티터치·물리 센서 등 실기기 대면 검증 항목은 사전 시뮬레이션 결과와 혼동하지 않도록 별도 체크리스트로 엄격히 분리 관리</li>
+        <li><b>구현:</b> AI 에이전트(Claude Code, Codex CLI) 작성 · 마일스톤별 <b>DoD</b> 사전 정의 후 직접 검수</li>
+        <li><b>접근성:</b> <code>320px</code> 뷰포트·글자 <code>200%</code> 확대에서 가로 넘침 0건</li>
+        <li><b>검증 분리:</b> 자동 테스트 165개·브라우저/시뮬레이터 통과 · 멀티터치·센서 실기기 항목은 별도 관리</li>
       </ul>
     </section>
 
