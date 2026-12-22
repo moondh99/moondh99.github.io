@@ -6,42 +6,26 @@
 <title>Finsight · 문대한 AI 서비스 기획 포트폴리오</title>
 <meta name="description" content="증권사 리포트 컨센서스 산식 재정의와 수집 파이프라인 구축. 2025 한이음 5인 팀장·PM 및 2026 단독 재구축(리포트 2,536건·종목 591개 처리).">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#F8F9FB">
+<meta name="theme-color" content="#17365a">
 <link rel="canonical" href="https://moondh99.github.io/projects/finsight/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="Finsight · 문대한 AI 서비스 기획">
-<meta property="og:description" content="증권사별 최신값 1건 반영 컨센서스 기준 수립과 150자 미만 환각 차단 파이프라인 구축.">
+<meta property="og:description" content="증권사별 최신값 1건 반영 컨센서스 기준 수립과 150자 미만 문서 검토 대기 처리 기준 구축.">
 <meta property="og:url" content="https://moondh99.github.io/projects/finsight/">
 <meta property="og:image" content="https://moondh99.github.io/assets/og-pm.png">
 <link rel="icon" href="/assets/favicon.svg">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/editorial.css?v=20261203">
-</head>
-<body>
-<a class="skip" href="#main">본문으로 건너뛰기</a>
-<header class="site-head">
-  <div class="site-head-inner">
-    <a class="brand" href="/" aria-label="문대한 포트폴리오 홈">
-      <span class="brand-mark" aria-hidden="true">M</span>
-      <span class="brand-text">문대한</span>
-      <span class="brand-role">AI 서비스 기획 · PM</span>
-    </a>
-    <nav class="site-nav" aria-label="주요 메뉴">
-      <a href="/#competency">역량·경력</a>
-      <a href="/#awards">수상 대표작</a>
-      <a href="/#domains" aria-current="page">도메인 사례</a>
-      <a href="/resume/">이력서</a>
-      <a class="nav-cta" href="/portfolio.pdf" download="문대한_AI서비스기획_포트폴리오.pdf">포트폴리오 PDF ↓</a>
-    </nav>
-  </div>
-</header>
 
-<div class="wrap">
-<main id="main">
+
+<link rel="stylesheet" href="/report.css?v=20261223"><link rel="stylesheet" href="/report-detail.css?v=20261223"></head>
+<body class="report-detail">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header><div class="topbar"><a class="identity" href="/">문대한 <small>직무역량 포트폴리오</small></a><div class="toplinks"><a href="/projects/">프로젝트</a><a href="/resume/">이력서</a><a href="/evidence/">증빙자료</a><button type="button" onclick="window.print()">인쇄 / PDF 저장</button></div></div></header>
+
+<div class="layout"><nav class="report-toc" aria-label="목차"><h2>목 차</h2><a href="#main"><strong>↑</strong>문서 개요</a><a href="#s1"><strong>Ⅰ.</strong><span>샘플이 아닌 실수집 문서로 파서·규칙 결정</span></a><a href="#s2"><strong>Ⅱ.</strong><span>기준 건수 병기와 단계적 정제</span></a><p class="note"><a href="/">포트폴리오 홈 ↗</a><a href="/projects/">전체 프로젝트 ↗</a></p></nav><main id="main"><div class="dochead"><span>개인 포트폴리오 | 프로젝트 수행 사례</span><span>2026. 12.</span></div>
 
   <section class="page-hero" aria-labelledby="case-title">
-    <p class="crumb"><a href="/">홈</a> / <a href="/#domains">금융 · 비즈니스 분석</a> / Finsight</p>
+    <p class="crumb"><a href="/">홈</a> / <a href="/projects/">금융 · 비즈니스 분석</a> / Finsight</p>
     <div class="page-hero-grid">
       <div>
         <div class="meta-row">
@@ -49,7 +33,7 @@
           <span class="badge neutral">2025 한이음 5인 팀장·PM → 2026 단독 재구축</span>
         </div>
         <h1 class="page-title" id="case-title">Finsight</h1>
-        <p class="page-subtitle">목표가 평균의 중복 편향을 바로잡고 환각을 차단한 리포트 분석 서비스</p>
+        <p class="page-subtitle">목표가 평균의 중복 편향을 줄이고 근거 부족 문서를 구분한 리포트 분석 서비스</p>
       </div>
       <div class="btns">
         <a class="btn secondary" href="/projects/kohyoung/">다음 금융·분석 사례 →</a>
@@ -71,7 +55,7 @@
       </div>
       <div>
         <dt>결과</dt>
-        <dd>증권사 20곳·리포트 2,536건·종목 591개 · MD5로 재수집분 55% 절감</dd>
+        <dd>증권사 20곳·리포트 2,536건·종목 591개 · MD5 기반 중복 검사 적용</dd>
       </div>
     </dl>
   </section>
@@ -101,8 +85,8 @@
         <div class="decision-row adopt">
           <span class="decision-tag">채택</span>
           <div>
-            <h3>본문 150자 미만 문서는 '검토 대기'로 격리</h3>
-            <p>68자만 추출된 PDF에서 LLM이 목표가·의견을 지어낸 사례 실측 후 도입</p>
+            <h3>본문 150자 미만 문서는 '검토 대기'로 분리</h3>
+            <p>68자만 추출된 PDF에서 LLM이 목표가·의견을 지어낸 사례 확인 후 도입. 전체 환각 차단이나 정확도 개선율을 입증한 것은 아님.</p>
           </div>
         </div>
         <div class="decision-row adopt">
@@ -152,7 +136,7 @@
 
       <ul>
         <li><b>수집 규모:</b> 증권사 20곳 일일 자동 수집 · 리포트 <b>2,536건</b> · 종목 <b>591개</b></li>
-        <li><b>효율화:</b> PDF 파싱 전 MD5 중복 검사로 재다운로드 문서 <b>55% 사전 차단</b></li>
+        <li><b>효율화:</b> PDF 파싱 전 MD5 중복 검사를 적용해 중복 문서를 사전 분리</li>
       </ul>
       <p class="note">※ 2025 팀: PM·일정 조율·기본 크롤러 직접 작성 · 2026 단독: 데이터 기준·파서 검증·화면 축소 결정 직접 수행, 구현 코드는 AI 코딩 도구 협업</p>
     </section>
@@ -160,11 +144,9 @@
   </div>
 
   <nav class="case-pager" aria-label="사례 이동">
-    <a class="btn secondary" href="/#domains">← 도메인 사례 목록으로</a>
+    <a class="btn secondary" href="/projects/">← 전체 프로젝트 목록으로</a>
     <a class="btn" href="/projects/kohyoung/">다음 사례: 고영테크놀러지 기업분석 →</a>
   </nav>
-
-</main>
 
 <footer class="site-foot">
   <span>문대한 · AI 서비스 기획 · Product Manager</span>
@@ -174,7 +156,7 @@
     <a href="/portfolio.pdf" download="문대한_AI서비스기획_포트폴리오.pdf">포트폴리오 PDF</a>
     <a href="/resume.pdf" download="문대한_AI서비스기획_이력서.pdf">이력서 PDF</a>
   </div>
-</footer>
+</footer></main>
 </div>
 </body>
 </html>
