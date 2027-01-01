@@ -1,0 +1,129 @@
+/* B+A 효과 구간 전용 스타일 — 기존 report.css는 수정하지 않는다 */
+@property --pos { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+
+.fx-sec { padding-bottom: 33px; }
+.fx-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.fx-head h2 { font-size: 26px; color: #172b45; }
+.fx-hint { font-size: 13px; color: #69727c; white-space: nowrap; }
+.fx-hint-mobile { display: none; }
+
+/* ---------- B. 대표 사례 아코디언 ---------- */
+.fx-acc { display: flex; gap: 10px; height: 360px; }
+.fx-acc-item {
+  flex: 1 1 0; position: relative; overflow: hidden; border-radius: 6px;
+  background: #e8eef4; transition: flex .45s ease, background .3s ease;
+}
+.fx-acc-item.is-open { flex: 4.6 1 0; background: var(--navy); color: #fff; }
+.fx-acc-item h3 { margin: 0; }
+.fx-acc-btn {
+  position: absolute; inset: 0; width: 100%; padding: 28px; border: 0;
+  background: none; cursor: pointer; font: inherit; text-align: left;
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+.fx-acc-item:not(.is-open) .fx-acc-btn { align-items: center; }
+.fx-acc-title { display: block; font-size: 38px; font-weight: 800; letter-spacing: -.03em; color: #fff; line-height: 1.2; }
+.fx-acc-item:not(.is-open) .fx-acc-btn { text-align: center; padding: 28px 6px; }
+.fx-acc-item:not(.is-open) .fx-acc-title {
+  writing-mode: vertical-rl; margin: 0 auto; font-size: 24px; color: var(--navy);
+}
+.fx-acc-chevron { display: none; }
+.fx-acc-panel {
+  position: absolute; left: 28px; right: 28px; bottom: 28px; z-index: 2;
+  opacity: 0; visibility: hidden; transition: opacity .3s ease .1s;
+}
+.fx-acc-item.is-open .fx-acc-panel { opacity: 1; visibility: visible; }
+.fx-acc-panel p { font-size: 17px; line-height: 1.55; max-width: 430px; }
+.fx-acc-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 18px; }
+.fx-chip { border: 1px solid rgba(255,255,255,.55); border-radius: 3px; padding: 3px 10px; font-size: 13px; white-space: nowrap; }
+.fx-acc-link { color: #fff; font-weight: 700; white-space: nowrap; }
+.fx-acc-link:hover { text-decoration: underline; }
+
+/* ---------- A. 검증 전 / 검증 후 비교 ---------- */
+.fx-toggles { display: none; }
+.fx-compare {
+  --pos: 50%; position: relative; height: 380px; border-radius: 6px; overflow: hidden;
+  container-type: inline-size; transition: --pos .45s ease; touch-action: pan-y;
+}
+.fx-compare.is-dragging { transition: none; }
+.fx-pane { position: absolute; inset: 0; }
+.fx-before {
+  background: repeating-linear-gradient(45deg, #eef1f5 0 10px, #e6ebf1 10px 11px);
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0); color: #384554;
+}
+.fx-after {
+  background: var(--navy); color: #fff;
+  clip-path: inset(0 0 0 var(--pos));
+}
+.fx-pane-inner { position: relative; width: 100cqw; height: 100%; }
+.fx-label { position: absolute; top: 26px; font-size: 13px; opacity: .85; }
+.fx-before .fx-label { left: 32px; }
+.fx-after .fx-label { left: calc(50% + 32px); }
+.fx-pane-body { position: absolute; top: 58px; bottom: 26px; width: 44%; display: flex; flex-direction: column; }
+.fx-before .fx-pane-body { left: 32px; }
+.fx-after .fx-pane-body { left: calc(50% + 32px); }
+.fx-pane-body h3 { font-size: 27px; margin-bottom: 8px; }
+.fx-pane-body > p { font-size: 16px; line-height: 1.55; }
+.fx-rows { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.fx-rows div { border-top: 1px solid rgba(120,135,155,.65); padding-top: 9px; font-size: 13px; line-height: 1.45; }
+.fx-rows strong { display: block; font-size: 15px; margin-top: 2px; }
+.fx-compare.is-narrow-before .fx-before .fx-pane-body,
+.fx-compare.is-narrow-after .fx-after .fx-pane-body { display: none; }
+.fx-compare.is-narrow-after .fx-after .fx-label { left: auto; right: 16px; top: 26px; }
+.fx-divider { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; z-index: 3; }
+.fx-handle {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--navy);
+  background: #fff; color: var(--navy); cursor: ew-resize; touch-action: none;
+  display: flex; align-items: center; justify-content: center; padding: 0;
+}
+.fx-caption { margin-top: 14px; font-size: 15px; color: #384554; }
+
+/* ---------- 모바일 ---------- */
+@media (max-width: 720px) {
+  .fx-head h2 { font-size: 22px; }
+  .fx-hint-desktop { display: none; }
+  .fx-hint-mobile { display: inline; }
+
+  .fx-acc { flex-direction: column; height: auto; gap: 8px; }
+  .fx-acc-item, .fx-acc-item.is-open { flex: none; }
+  .fx-acc-btn {
+    position: static; padding: 15px 18px; display: flex; flex-direction: row;
+    align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .fx-acc-item:not(.is-open) .fx-acc-btn { text-align: left; padding: 15px 18px; }
+  .fx-acc-title { font-size: 21px; }
+  .fx-acc-item:not(.is-open) .fx-acc-title { writing-mode: horizontal-tb; margin: 0; font-size: 18px; }
+  .fx-acc-chevron {
+    display: block; width: 10px; height: 10px; flex: none;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: rotate(45deg); transition: transform .3s ease; color: var(--navy);
+  }
+  .fx-acc-item.is-open .fx-acc-chevron { transform: rotate(225deg); color: #fff; }
+  .fx-acc-panel { position: static; display: none; padding: 0 18px 18px; }
+  .fx-acc-item.is-open .fx-acc-panel { display: block; }
+  .fx-acc-panel p { font-size: 15px; }
+
+  .fx-toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .fx-toggles button {
+    font: inherit; font-weight: 700; padding: 11px; border-radius: 4px; cursor: pointer;
+    border: 1px solid var(--navy); background: #fff; color: var(--navy);
+  }
+  .fx-toggles button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+  .fx-compare { height: 470px; }
+  .fx-label { top: 18px; font-size: 12px; }
+  .fx-before .fx-label { left: 16px; }
+  .fx-after .fx-label { left: calc(50% + 14px); }
+  .fx-pane-body { top: 46px; bottom: 18px; width: 43%; }
+  .fx-before .fx-pane-body { left: 16px; }
+  .fx-after .fx-pane-body { left: calc(50% + 14px); }
+  .fx-pane-body h3 { font-size: 19px; }
+  .fx-pane-body > p { font-size: 14px; }
+  .fx-rows { grid-template-columns: 1fr; gap: 8px; }
+  .fx-rows div { padding-top: 7px; }
+  .fx-rows strong { display: inline; margin-left: 6px; font-size: 14px; }
+}
+
+/* ---------- 움직임 줄이기 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .fx-acc-item, .fx-acc-panel, .fx-acc-chevron, .fx-compare { transition: none; }
+}
